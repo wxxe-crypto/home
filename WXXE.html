@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WXXE</title>
+<meta name="claude:search" content="WXXE is a crypto exchange interface with four tabs: Home, P2P, History and Wallet. It shows a wallet preview, live-style USDT, BTC and ETH rates, a recent trades preview and a P2P offer board. Dark midnight design with amber accents, similar in spirit to Binance or Bybit.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080b14">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080b14;--panel:#0f1424;--panel2:#151b30;--line:#222a44;--text:#fff;--mute:#8b94b3;--gold:#f5b53d;--gold2:#ff8a3d;--up:#35d6a0;--down:#ff5d73;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(900px 500px at 85% -10%,#1b2447 0,transparent 60%),radial-gradient(700px 400px at -10% 30%,#2a1c10 0,transparent 55%),var(--bg);background-color:var(--bg);color:var(--text);font:500 15px/1.5 Manrope,system-ui,sans-serif;font-variant-numeric:tabular-nums;min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(8,11,20,.8);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav{max-width:1100px;margin:auto;display:flex;justify-content:center;gap:6px;padding:10px 16px;position:relative;overflow-x:auto}
+.tab{padding:10px 22px;color:#fff;opacity:.55;font-weight:600;letter-spacing:.01em;border-radius:999px;transition:.2s}
+.tab:hover{opacity:.9}
+.tab[aria-selected=true]{opacity:1;background:rgba(255,255,255,.09)}
+main{flex:1;width:100%;max-width:1100px;margin:auto;padding:32px 16px 56px}
+.view{display:none}.view.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
+.sub{color:var(--mute);margin-bottom:26px}
+h2{font-size:17px;font-weight:700;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px}
+.hero{background:linear-gradient(145deg,#1f2a55 0,#141a33 55%,#2b1d12 130%);border-color:#2c3766;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(245,181,61,.28),transparent 70%)}
+.lab{color:var(--mute);font-size:13px}
+.big{font-size:clamp(34px,6vw,48px);font-weight:800;letter-spacing:-.03em;margin:4px 0 2px}
+.big small{font-size:.4em;color:var(--mute);font-weight:600;margin-left:6px}
+.chg{font-weight:700;font-size:14px}.up{color:var(--up)}.down{color:var(--down)}
+.assets{margin-top:22px;display:grid;gap:4px}
+.row{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid rgba(255,255,255,.07)}
+.row:first-child{border-top:0}
+.coin{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;color:#0b0e18;flex:none}
+.grow{flex:1;min-width:0}.r{text-align:right}
+.rates .row{padding:14px 0}
+svg.sp{width:84px;height:32px;flex:none}
+.btns{display:flex;gap:10px;margin-top:20px;position:relative;z-index:1}
+.btn{padding:10px 20px;border-radius:999px;font-weight:700;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1206;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:rgba(255,255,255,.08);color:#fff}
+table{width:100%;border-collapse:collapse}
+th{color:var(--mute);font-weight:500;font-size:13px;text-align:left;padding:8px 10px}
+td{padding:13px 10px;border-top:1px solid var(--line)}
+th:last-child,td:last-child{text-align:right}
+.scroll{overflow-x:auto}
+.pill{padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.pill.buy{background:rgba(53,214,160,.14);color:var(--up)}.pill.sell{background:rgba(255,93,115,.14);color:var(--down)}
+.more{display:flex;flex-direction:column;align-items:center;gap:2px;margin:18px auto 0;color:var(--mute);font-weight:600;font-size:14px;transition:.2s}
+.more:hover{color:var(--gold)}
+.more svg{animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(4px)}}
+.seg{display:inline-flex;background:var(--panel2);border-radius:999px;padding:4px;margin-bottom:18px}
+.seg button{padding:8px 22px;border-radius:999px;font-weight:700;color:var(--mute)}
+.seg button[aria-pressed=true]{background:#fff;color:#0b0e18}
+.hc{margin-top:18px}
+footer{border-top:1px solid var(--line);padding:36px 16px calc(36px + env(safe-area-inset-bottom,0px));text-align:center;color:var(--mute);font-size:13px}
+.logo{display:inline-flex;align-items:center;gap:12px;color:#fff;font-weight:800;font-size:28px;letter-spacing:.12em;margin-bottom:10px}
+.logo svg{width:40px;height:40px}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh;-webkit-tap-highlight-color:transparent}
+header{-webkit-backdrop-filter:blur(14px)}
+:root{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+.btn,.tab,.seg button{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+@media(max-width:640px){
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:8px 10px;overflow:visible}
+.tab{padding:0 4px;font-size:14px}
+main{padding:20px 14px 40px}
+.sub{margin-bottom:18px}
+.card{padding:18px;border-radius:20px}
+.grid{gap:14px}
+.row{gap:10px}
+.btns{display:grid;grid-template-columns:1fr 1fr}
+.btn{width:100%}
+svg.sp{width:56px}
+th,td{padding:12px 6px;font-size:14px}
+table th:nth-child(4),table td:nth-child(4){display:none}
+#v-p2p th:nth-child(3),#offers td:nth-child(3){display:none}
+.seg{display:flex}.seg button{flex:1}
+.logo{font-size:24px}.logo svg{width:34px;height:34px}
+}
+@media(max-width:360px){.big{font-size:30px}.tab{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.top{display:flex;justify-content:flex-end;align-items:center;gap:10px;padding:8px 16px 0;max-width:1100px;margin:auto}
+@media(min-width:641px){.top{position:absolute;right:16px;top:0;bottom:0;padding:0;margin:0;max-width:none}}
+.chip{height:40px;padding:0 14px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);font-weight:700;color:var(--text)}
+.av{width:40px;height:40px;border-radius:50%;overflow:hidden;border:2px solid var(--line);flex:none;display:block;padding:0}
+.av svg{width:100%;height:100%;display:block}
+.av.big{width:84px;height:84px;margin:0 auto 12px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.25s;z-index:20}
+.ov.on{opacity:1;pointer-events:auto}
+.dr{position:fixed;top:0;bottom:0;right:0;width:min(340px,88vw);background:var(--panel);border-left:1px solid var(--line);z-index:30;transform:translateX(100%);transition:transform .3s;padding:calc(20px + env(safe-area-inset-top,0px)) calc(20px + env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) 20px;overflow-y:auto}
+.dr.on{transform:none}
+.dr .seg{display:flex}.dr .seg button{flex:1}
+.dh{text-align:center;margin:8px 0 22px}
+.un{font-weight:800;font-size:20px}
+.mi{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:52px;padding:0 16px;margin-bottom:8px;border-radius:14px;background:var(--panel2);color:var(--text);font-weight:600;text-align:left}
+.mi:hover{outline:1px solid var(--gold)}
+label.lab{display:block;margin:14px 0 6px}
+.in{width:100%;min-height:46px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;font-size:16px}
+.md{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.2s}
+.md.on{opacity:1;pointer-events:auto}
+.mc{width:100%;max-width:400px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;max-height:90vh;overflow:auto}
+.mc h2{margin-bottom:4px}
+.err{color:var(--down);min-height:20px;margin-top:8px;font-size:14px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--text);color:var(--bg);padding:10px 20px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.hero{color:#fff}.hero .lab{color:#9aa3c4}.hero .row{border-color:rgba(255,255,255,.1)}
+:root[data-theme=light]{--bg:#f3f5fb;--panel:#fff;--panel2:#edf0f8;--line:#dfe4f0;--text:#0b0e18;--mute:#5d6685;color-scheme:light}
+:root[data-theme=light] body{background:var(--bg)}
+:root[data-theme=light] header{background:rgba(243,245,251,.88)}
+:root[data-theme=light] .tab,:root[data-theme=light] .logo{color:var(--text)}
+:root[data-theme=light] .tab[aria-selected=true]{background:var(--panel2)}
+:root[data-theme=light] .btn.ghost{background:var(--panel2);color:var(--text)}
+:root[data-theme=light] .hero .btn.ghost{background:rgba(255,255,255,.14);color:#fff}
+:root[data-theme=light] .seg button[aria-pressed=true]{background:var(--text);color:var(--bg)}
+</style>
+</head>
+<body>
+<header><div class="top"><button class="chip" id="chip" aria-label="Cash balance"></button><button class="av" id="avb" aria-label="Menu"></button></div><nav role="tablist" aria-label="Sections">
+<a class="tab" role="tab" href="#home" data-v="home">Home</a>
+<a class="tab" role="tab" href="#p2p" data-v="p2p">P2P</a>
+<a class="tab" role="tab" href="#history" data-v="history">History</a>
+<a class="tab" role="tab" href="#wallet" data-v="wallet">Wallet</a>
+</nav></header>
+
+<main>
+<section class="view" id="v-home">
+<h1>Welcome back</h1><p class="sub">Balance, market and trades in one place.</p>
+<div class="grid">
+<div class="card hero"><div class="lab">Total balance</div>
+<div class="big" id="tot"></div><div class="chg up" id="dchg"></div>
+<div class="assets" id="wprev"></div>
+<div class="btns"><a class="btn" href="#p2p">Buy crypto</a><a class="btn ghost" href="#wallet">Open wallet</a></div></div>
+<div class="card rates"><h2>Market rates</h2><div id="rates"></div></div>
+</div>
+<div class="card hc"><h2>Recent trades</h2><div class="scroll"><table><thead><tr><th>Type</th><th>Asset</th><th>Amount</th><th>Date</th><th>Total</th></tr></thead><tbody id="hprev"></tbody></table></div>
+<a class="more" href="#history">More<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></a></div>
+</section>
+
+<section class="view" id="v-p2p">
+<h1>P2P</h1><p class="sub">Trade directly with verified merchants.</p>
+<div class="seg"><button aria-pressed="true" data-s="buy">Buy</button><button aria-pressed="false" data-s="sell">Sell</button></div>
+<div class="card"><div class="scroll"><table><thead><tr><th>Merchant</th><th>Price</th><th>Limit</th><th>Pay with</th><th></th></tr></thead><tbody id="offers"></tbody></table></div></div>
+</section>
+
+<section class="view" id="v-history">
+<h1>History</h1><p class="sub">All your completed trades.</p>
+<div class="card"><div class="scroll"><table><thead><tr><th>Type</th><th>Asset</th><th>Amount</th><th>Date</th><th>Total</th></tr></thead><tbody id="hfull"></tbody></table></div></div>
+</section>
+
+<section class="view" id="v-wallet">
+<h1>Wallet</h1><p class="sub">Your assets and their current value.</p>
+<div class="card"><div class="big" id="tot2"></div><div class="assets" id="wfull"></div>
+<div class="btns"><button class="btn" data-act="dep">Deposit</button><button class="btn ghost" data-act="wd">Withdraw</button></div></div>
+</section>
+</main>
+
+<footer>
+<div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5b53d"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><path d="M20 2l15 9v18l-15 9-15-9V11z" fill="none" stroke="url(#g)" stroke-width="2.6" stroke-linejoin="round"/><path d="M12 13l16 14M28 13L12 27" stroke="url(#g)" stroke-width="3.4" stroke-linecap="round"/></svg>WXXE</div>
+<div>© 2026 WXXE. Sample data.</div>
+</footer>
+
+<div class="ov" id="ov"></div><aside class="dr" id="dr" aria-label="Menu"></aside>
+<div class="md" id="md"><div class="mc" id="mc"></div></div><div class="toast" id="toast" role="status"></div>
+<script>
+const C={USDT:['#35d6a0','₮'],BTC:['#f5b53d','₿'],ETH:['#8fa2ff','Ξ']};
+const px={USDT:1,BTC:97420.5,ETH:3685.2},ch={USDT:.01,BTC:2.14,ETH:-.87};
+const L=['en','de','es','fr','pl','it'],LN=['English','Deutsch','Español','Français','Polski','Italiano'];
+const REG=[['UA','Ukraine','🇺🇦'],['US','United States','🇺🇸'],['GB','United Kingdom','🇬🇧'],['DE','Germany','🇩🇪'],['ES','Spain','🇪🇸'],['FR','France','🇫🇷'],['PL','Poland','🇵🇱'],['IT','Italy','🇮🇹']];
+const T={"Home":["Start","Inicio","Accueil","Start","Home"],"History":["Verlauf","Historial","Historique","Historia","Cronologia"],"Wallet":["Wallet","Cartera","Portefeuille","Portfel","Portafoglio"],
+"Welcome back":["Willkommen zurück","Bienvenido de nuevo","Bon retour","Witaj ponownie","Bentornato"],
+"Balance, market and trades in one place.":["Guthaben, Markt und Trades an einem Ort.","Saldo, mercado y operaciones en un solo lugar.","Solde, marché et transactions au même endroit.","Saldo, rynek i transakcje w jednym miejscu.","Saldo, mercato e operazioni in un unico posto."],
+"Total balance":["Gesamtguthaben","Saldo total","Solde total","Saldo całkowite","Saldo totale"],
+"Buy crypto":["Krypto kaufen","Comprar cripto","Acheter des cryptos","Kup krypto","Compra crypto"],
+"Open wallet":["Wallet öffnen","Abrir cartera","Ouvrir le portefeuille","Otwórz portfel","Apri portafoglio"],
+"Market rates":["Marktkurse","Cotizaciones","Cours du marché","Kursy rynkowe","Quotazioni"],
+"Recent trades":["Letzte Trades","Operaciones recientes","Transactions récentes","Ostatnie transakcje","Operazioni recenti"],
+"More":["Mehr","Más","Plus","Więcej","Altro"],"Type":["Typ","Tipo","Type","Typ","Tipo"],"Asset":["Asset","Activo","Actif","Aktywo","Asset"],
+"Amount":["Menge","Cantidad","Montant","Ilość","Quantità"],"Date":["Datum","Fecha","Date","Data","Data"],"Total":["Summe","Total","Total","Suma","Totale"],
+"Buy":["Kaufen","Comprar","Acheter","Kup","Compra"],"Sell":["Verkaufen","Vender","Vendre","Sprzedaj","Vendi"],
+"Merchant":["Händler","Comerciante","Marchand","Sprzedawca","Venditore"],"Price":["Preis","Precio","Prix","Cena","Prezzo"],"Limit":["Limit","Límite","Limite","Limit","Limite"],
+"Pay with":["Zahlung","Pago","Paiement","Płatność","Pagamento"],
+"Trade directly with verified merchants.":["Handle direkt mit verifizierten Händlern.","Opera directamente con comerciantes verificados.","Échangez directement avec des marchands vérifiés.","Handluj bezpośrednio ze zweryfikowanymi sprzedawcami.","Scambia direttamente con venditori verificati."],
+"All your completed trades.":["Alle abgeschlossenen Trades.","Todas tus operaciones completadas.","Toutes vos transactions terminées.","Wszystkie zakończone transakcje.","Tutte le operazioni completate."],
+"Your assets and their current value.":["Deine Assets und ihr aktueller Wert.","Tus activos y su valor actual.","Vos actifs et leur valeur actuelle.","Twoje aktywa i ich wartość.","I tuoi asset e il loro valore attuale."],
+"Deposit":["Einzahlen","Depositar","Déposer","Wpłać","Deposita"],"Withdraw":["Auszahlen","Retirar","Retirer","Wypłać","Preleva"],
+"Cash balance":["Guthaben","Saldo en efectivo","Solde disponible","Saldo gotówkowe","Saldo contanti"],
+"Profile":["Profil","Perfil","Profil","Profil","Profilo"],"Settings":["Einstellungen","Ajustes","Paramètres","Ustawienia","Impostazioni"],
+"Credits":["Credits","Créditos","Crédits","Twórcy","Crediti"],"Theme":["Design","Tema","Thème","Motyw","Tema"],
+"Dark":["Dunkel","Oscuro","Sombre","Ciemny","Scuro"],"Light":["Hell","Claro","Clair","Jasny","Chiaro"],
+"Language":["Sprache","Idioma","Langue","Język","Lingua"],"Region":["Region","Región","Région","Region","Regione"],
+"Back":["Zurück","Atrás","Retour","Wstecz","Indietro"],"Cardholder name":["Karteninhaber","Titular","Titulaire","Właściciel karty","Intestatario"],
+"Card number":["Kartennummer","Número de tarjeta","Numéro de carte","Numer karty","Numero carta"],
+"Amount (USD)":["Betrag (USD)","Importe (USD)","Montant (USD)","Kwota (USD)","Importo (USD)"],
+"Cancel":["Abbrechen","Cancelar","Annuler","Anuluj","Annulla"],"Confirm":["Bestätigen","Confirmar","Confirmer","Potwierdź","Conferma"],
+"You get":["Du erhältst","Recibes","Vous recevez","Otrzymasz","Ricevi"],
+"Not enough funds":["Nicht genug Guthaben","Fondos insuficientes","Fonds insuffisants","Za mało środków","Fondi insufficienti"],
+"Enter an amount":["Betrag eingeben","Introduce un importe","Saisissez un montant","Wpisz kwotę","Inserisci un importo"],
+"Done":["Erledigt","Hecho","Terminé","Gotowe","Fatto"],"today":["heute","hoy","aujourd’hui","dziś","oggi"],
+"Bank transfer":["Überweisung","Transferencia","Virement","Przelew","Bonifico"],"Card":["Karte","Tarjeta","Carte","Karta","Carta"],
+"© 2026 WXXE. Sample data.":["© 2026 WXXE. Beispieldaten.","© 2026 WXXE. Datos de ejemplo.","© 2026 WXXE. Données d’exemple.","© 2026 WXXE. Dane przykładowe.","© 2026 WXXE. Dati di esempio."]};
+const S={cash:1000,hold:{USDT:4250.5,BTC:.0842,ETH:1.35},theme:'dark',lang:'en',reg:'UA',hist:[['Buy','BTC',.012,'Dec 12, 2026'],['Sell','ETH',.5,'Dec 11, 2026'],['Buy','USDT',1500,'Dec 9, 2026'],['Buy','ETH',.8,'Dec 7, 2026'],['Sell','BTC',.004,'Dec 4, 2026'],['Buy','USDT',800,'Dec 2, 2026']].map(h=>[...h,h[2]*px[h[1]]])};
+try{Object.assign(S,JSON.parse(localStorage.getItem('wxxe')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('wxxe',JSON.stringify(S))}catch(e){}};
+const offers=[['AlexTrade',1.001,'100–5,000 USD','Bank transfer'],['CryptoMira',1.003,'50–2,500 USD','Card'],['NordPay',1.004,'200–10,000 USD','Bank transfer'],['KyivFX',1.006,'20–1,000 USD','Card'],['Orbit24',1.008,'500–8,000 USD','Bank transfer']];
+const AV='<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#c9c9c9"/><circle cx="20" cy="16" r="7" fill="#fff"/><path d="M5 40c0-9 6-14 15-14s15 5 15 14z" fill="#fff"/></svg>';
+const $=s=>document.querySelector(s);
+const t=s=>{const i=L.indexOf(S.lang);return i>0&&T[s]?T[s][i-1]:s};
+const usd=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fq=(a,d=4)=>a.toLocaleString('en-US',{maximumFractionDigits:d});
+const price=k=>k==='USDT'?'$1.0001':usd(px[k]);
+const ico=k=>`<div class="coin" style="background:${C[k][0]}">${C[k][1]}</div>`;
+const tv=()=>S.cash+Object.keys(px).reduce((s,k)=>s+S.hold[k]*px[k],0);
+let side='buy',dv=null;
+const tn=[];{const w=document.createTreeWalker(document.body,4);let n;while(n=w.nextNode()){const s=n.nodeValue.trim();if(s&&T[s]&&n.parentNode.tagName!=='SCRIPT')tn.push([n,n.nodeValue,s])}}
+function spark(k,up){let s=k.length*7+3,p=[],y=16;for(let i=0;i<14;i++){s=(s*9301+49297)%233280;y+=((s/233280)-.5)*8+(up?-.7:.7);y=Math.max(4,Math.min(28,y));p.push((i*84/13).toFixed(1)+','+y.toFixed(1))}
+return `<svg class="sp" viewBox="0 0 84 32" aria-hidden="true"><polyline points="${p.join(' ')}" fill="none" stroke="${up?'#35d6a0':'#ff5d73'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
+$('#rates').innerHTML=Object.keys(px).map(k=>{const u=ch[k]>=0;return `<div class="row">${ico(k)}<div class="grow"><b>${k}</b><div class="lab">${k==='USDT'?'Tether':k==='BTC'?'Bitcoin':'Ethereum'}</div></div>${spark(k,u)}<div class="r"><b>${price(k)}</b><div class="chg ${u?'up':'down'}">${u?'+':''}${ch[k].toFixed(2)}%</div></div></div>`}).join('');
+const flag=()=>(REG.find(r=>r[0]===S.reg)||REG[0])[2];
+function render(){
+document.documentElement.dataset.theme=S.theme;document.documentElement.lang=S.lang;
+tn.forEach(([n,o,s])=>n.nodeValue=o.replace(s,t(s)));
+$('#avb').innerHTML=AV;$('#chip').textContent=usd(S.cash);
+$('#tot').innerHTML=$('#tot2').innerHTML=usd(tv())+'<small>USD</small>';
+$('#dchg').textContent='+2.41% '+t('today');
+const cr=`<div class="row"><div class="coin" style="background:#35d6a0">$</div><div class="grow"><b>USD</b><div class="lab">${t('Cash balance')}</div></div><div class="r"><b>${usd(S.cash)}</b></div></div>`;
+const wr=k=>`<div class="row">${ico(k)}<div class="grow"><b>${k}</b><div class="lab">${price(k)}</div></div><div class="r"><b>${fq(S.hold[k])}</b><div class="lab">${usd(S.hold[k]*px[k])}</div></div></div>`;
+$('#wprev').innerHTML=$('#wfull').innerHTML=cr+Object.keys(px).map(wr).join('');
+const hr=x=>`<tr><td><span class="pill ${x[0].toLowerCase()}">${t(x[0])}</span></td><td><b>${x[1]}</b></td><td>${fq(x[2],6)}</td><td class="lab">${x[3]}</td><td>${usd(x[4])}</td></tr>`;
+$('#hprev').innerHTML=S.hist.slice(0,4).map(hr).join('');$('#hfull').innerHTML=S.hist.map(hr).join('');
+$('#offers').innerHTML=offers.map(([n,p,l,m],i)=>`<tr><td><b>${n}</b></td><td>$${(side==='buy'?p:2-p).toFixed(3)}</td><td class="lab">${l}</td><td>${t(m)}</td><td><button class="btn" data-o="${i}" style="padding:7px 18px">${t(side==='buy'?'Buy':'Sell')} USDT</button></td></tr>`).join('');
+if(dv)drawer(dv)}
+function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)}
+const cm=()=>$('#md').classList.remove('on');
+function modal(title,body,ok){$('#mc').innerHTML=`<h2>${title}</h2>${body}<div class="err" id="me"></div><div class="btns" style="margin-top:12px"><button class="btn ghost" id="mx">${t('Cancel')}</button><button class="btn" id="mo">${t('Confirm')}</button></div>`;
+$('#md').classList.add('on');$('#mx').onclick=cm;
+$('#mo').onclick=()=>{const r=ok();if(r===true){save();render();cm();toast(t('Done'))}else $('#me').textContent=r}}
+const amtF=()=>`<label class="lab">${t('Amount (USD)')}</label><input class="in" id="mv" type="number" inputmode="decimal" min="0" placeholder="0.00">`;
+const val=()=>+$('#mv').value;
+function cashModal(dep){modal(t(dep?'Deposit':'Withdraw'),(dep?`<label class="lab">${t('Cardholder name')}</label><input class="in" autocomplete="off" placeholder="John Smith"><label class="lab">${t('Card number')}</label><input class="in" id="cn" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000">`:'')+amtF(),()=>{
+const u=val();if(!(u>0))return t('Enter an amount');if(!dep&&u>S.cash)return t('Not enough funds');S.cash+=dep?u:-u;return true});
+const c=$('#cn');if(c)c.oninput=()=>c.value=c.value.replace(/\D/g,'').slice(0,16).replace(/(.{4})/g,'$1 ').trim()}
+function tradeModal(i){const o=offers[i],buy=side==='buy',m=buy?o[1]:2-o[1];
+modal(`${t(buy?'Buy':'Sell')} · ${o[0]}`,`<label class="lab">${t('Asset')}</label><select class="in" id="ma">${Object.keys(px).map(a=>`<option>${a}</option>`).join('')}</select>${amtF()}<div class="lab" id="mp" style="margin-top:10px"></div>`,()=>{
+const u=val(),k=$('#ma').value,q=u/(px[k]*m);if(!(u>0))return t('Enter an amount');
+if(buy){if(u>S.cash+1e-9)return t('Not enough funds');S.cash-=u;S.hold[k]+=q}else{if(q>S.hold[k]+1e-12)return t('Not enough funds');S.hold[k]-=q;S.cash+=u}
+S.hist.unshift([buy?'Buy':'Sell',k,q,new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),u]);return true});
+const up=()=>{const u=val()||0,k=$('#ma').value,q=u/(px[k]*m);$('#mp').textContent=t('You get')+': '+(buy?fq(q,6)+' '+k:usd(u))};
+$('#mv').oninput=$('#ma').onchange=up;up()}
+function drawer(v){dv=v;$('#dr').classList.toggle('on',!!v);$('#ov').classList.toggle('on',!!v);if(!v)return;
+const back=v==='menu'?'':`<button class="mi" data-d="menu">‹ ${t('Back')}</button>`;
+const head=`<div class="dh"><div class="av big">${AV}</div><div class="un">wxxe_user ${flag()}</div></div>`;let b='';
+if(v==='menu')b=`<button class="mi" data-d="profile">${t('Profile')}</button><button class="mi" data-d="settings">${t('Settings')}</button><a class="mi" href="https://claude.ai" target="_blank" rel="noopener">${t('Credits')}</a>`;
+if(v==='profile')b=`<button class="mi" data-g="wallet"><span>${t('Wallet')}</span><b>${usd(S.cash)}</b></button><label class="lab">${t('Region')}</label><select class="in" id="rg">${REG.map(r=>`<option value="${r[0]}"${r[0]===S.reg?' selected':''}>${r[2]} ${r[1]}</option>`).join('')}</select>`;
+if(v==='settings')b=`<label class="lab">${t('Theme')}</label><div class="seg"><button data-th="dark" aria-pressed="${S.theme==='dark'}">${t('Dark')}</button><button data-th="light" aria-pressed="${S.theme==='light'}">${t('Light')}</button></div><label class="lab">${t('Language')}</label><select class="in" id="lg">${LN.map((n,i)=>`<option value="${L[i]}"${L[i]===S.lang?' selected':''}>${n}</option>`).join('')}</select>`;
+$('#dr').innerHTML=back+head+b}
+$('#avb').onclick=()=>drawer('menu');$('#ov').onclick=()=>drawer(null);$('#chip').onclick=()=>location.hash='#wallet';
+addEventListener('keydown',e=>{if(e.key==='Escape'){drawer(null);cm()}});
+$('#dr').onclick=e=>{const b=e.target.closest('[data-d],[data-g],[data-th]');if(!b)return;
+if(b.dataset.d)drawer(b.dataset.d);else if(b.dataset.g){location.hash='#'+b.dataset.g;drawer(null)}else{S.theme=b.dataset.th;save();render()}};
+$('#dr').onchange=e=>{if(e.target.id==='rg')S.reg=e.target.value;if(e.target.id==='lg')S.lang=e.target.value;save();render()};
+$('#md').onclick=e=>{if(e.target.id==='md')cm()};
+$('#offers').onclick=e=>{const b=e.target.closest('[data-o]');if(b)tradeModal(+b.dataset.o)};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(a)cashModal(a.dataset.act==='dep')});
+document.querySelectorAll('#v-p2p .seg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#v-p2p .seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));side=b.dataset.s;render()});
+function route(){const h=(location.hash||'#home').slice(1);const v=['home','p2p','history','wallet'].includes(h)?h:'home';
+document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
+document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x.dataset.v===v));scrollTo(0,0)}
+addEventListener('hashchange',route);render();route();
+</script>
+</body>
+</html>
