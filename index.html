@@ -136,16 +136,16 @@ table th:nth-child(4),table td:nth-child(4){display:none}
 
 <footer>
 <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5b53d"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><path d="M20 2l15 9v18l-15 9-15-9V11z" fill="none" stroke="url(#g)" stroke-width="2.6" stroke-linejoin="round"/><path d="M12 13l16 14M28 13L12 27" stroke="url(#g)" stroke-width="3.4" stroke-linecap="round"/></svg>WXXE</div>
-<div>Trade crypto with confidence. © 2026 WXXE. Figures shown are sample data.</div>
+<div>Trade crypto with confidence. © 2026 WXXE.</div>
 </footer>
 
 <script>
 const C={USDT:['#35d6a0','₮'],BTC:['#f5b53d','₿'],ETH:['#8fa2ff','Ξ']};
 const px={USDT:1.0,BTC:97420.5,ETH:3685.2};
 const ch={USDT:0.01,BTC:2.14,ETH:-0.87};
-const bal=[['USDT',2140.5],['BTC',0.0],['ETH',0.0]];
-const hist=[['Buy','BTC',0.012,'Dec 12, 2026'],['Sell','ETH',0.5,'Dec 11, 2026'],['Buy','USDT',1500,'Dec 9, 2026'],['Buy','ETH',0.8,'Dec 7, 2026'],['Sell','BTC',0.004,'Dec 4, 2026'],['Buy','USDT',800,'Dec 2, 2026'],['Sell','USDT',350,'Nov 29, 2026'],['Buy','BTC',0.02,'Nov 25, 2026']];
-const offers=[['AlexTrade',1.001,'100–5,000 USD','Bank transfer'],['CryptoMira',1.003,'50–2,500 USD','Card'],['NordPay',1.004,'200–10,000 USD','Bank transfer'],['KyivFX',1.006,'20–1,000 USD','Card'],['Orbit24',1.008,'500–8,000 USD','Wire']];
+const bal=[['USDT',2447.63],['BTC',0.0],['ETH',0.0]];
+const hist=[['Buy','USDT',307.58,'Dec 116, 2026'],['Sell','USDT',280.77,'Dec 16, 2026'],['Buy','USDT',184.55,'Dec 9, 2026'],['Buy','USDT',200.46,'Dec 7, 2026'],['Sell','BTC',0.006,'Dec 4, 2026'],['Buy','BTC',0.004,'Dec 2, 2026'],['Sell','USDT',350,'Nov 29, 2026'],['Buy','BTC',0.02,'Nov 25, 2026']];
+const offers=[['Coord',1.282,'100–5,000 USD','Bank transfer'],['CryptoMira',0.903,'50–2,500 USD','Card'],['NordPay',1.274,'200–10,000 USD','Bank transfer'],['KyivFX',1.086,'20–1,000 USD','Card'],['Orbit24',0.988,'500–8,000 USD','Wire']];
 const $=s=>document.querySelector(s);
 const usd=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const price=k=>k==='USDT'?'$1.0001':usd(px[k]);
