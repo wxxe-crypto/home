@@ -138,7 +138,7 @@ label.lab{display:block;margin:14px 0 6px}
 
 <main>
 <section class="view" id="v-home">
-<h1>Welcome back</h1><p class="sub">Balance, market and trades in one place.</p>
+<h1>Welcome back, StrktCQD</h1><p class="sub">Balance, market and trades in one place.</p>
 <div class="grid">
 <div class="card hero"><div class="lab">Total balance</div>
 <div class="big" id="tot"></div><div class="chg up" id="dchg"></div>
@@ -211,11 +211,11 @@ const T={"Home":["Start","Inicio","Accueil","Start","Home"],"History":["Verlauf"
 "Enter an amount":["Betrag eingeben","Introduce un importe","Saisissez un montant","Wpisz kwotę","Inserisci un importo"],
 "Done":["Erledigt","Hecho","Terminé","Gotowe","Fatto"],"today":["heute","hoy","aujourd’hui","dziś","oggi"],
 "Bank transfer":["Überweisung","Transferencia","Virement","Przelew","Bonifico"],"Card":["Karte","Tarjeta","Carte","Karta","Carta"],
-"© 2026 WXXE. Sample data.":["© 2026 WXXE. Beispieldaten.","© 2026 WXXE. Datos de ejemplo.","© 2026 WXXE. Données d’exemple.","© 2026 WXXE. Dane przykładowe.","© 2026 WXXE. Dati di esempio."]};
-const S={cash:1000,hold:{USDT:4250.5,BTC:.0842,ETH:1.35},theme:'dark',lang:'en',reg:'UA',hist:[['Buy','BTC',.012,'Dec 12, 2026'],['Sell','ETH',.5,'Dec 11, 2026'],['Buy','USDT',1500,'Dec 9, 2026'],['Buy','ETH',.8,'Dec 7, 2026'],['Sell','BTC',.004,'Dec 4, 2026'],['Buy','USDT',800,'Dec 2, 2026']].map(h=>[...h,h[2]*px[h[1]]])};
+"© 2026 WXXE.":["© 2026 WXXE.","© 2026 WXXE.","© 2026 WXXE.","© 2026 WXXE.","© 2026 WXXE."]};
+const S={cash:82.044,hold:{USDT:2447.63,BTC:0,ETH:0},theme:'dark',lang:'en',reg:'UA',hist:[['Buy','USDT',307.58,'Dec 116, 2026'],['Sell','USDT',280.77,'Dec 16, 2026'],['Buy','USDT',184.55,'Dec 9, 2026'],['Buy','USDT',200.46,'Dec 7, 2026'],['Sell','BTC',0.006,'Dec 4, 2026'],['Buy','BTC',0.004,'Dec 2, 2026'],['Sell','USDT',350,'Nov 29, 2026'],['Buy','BTC',0.02,'Nov 25, 2026']].map(h=>[...h,h[2]*px[h[1]]])};
 try{Object.assign(S,JSON.parse(localStorage.getItem('wxxe')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('wxxe',JSON.stringify(S))}catch(e){}};
-const offers=[['AlexTrade',1.001,'100–5,000 USD','Bank transfer'],['CryptoMira',1.003,'50–2,500 USD','Card'],['NordPay',1.004,'200–10,000 USD','Bank transfer'],['KyivFX',1.006,'20–1,000 USD','Card'],['Orbit24',1.008,'500–8,000 USD','Bank transfer']];
+const offers=[['Coord',1.282,'100–5,000 USD','Bank transfer'],['CryptoMira',0.903,'50–2,500 USD','Card'],['NordPay',1.274,'200–10,000 USD','Bank transfer'],['KyivFX',1.086,'20–1,000 USD','Card'],['Orbit24',0.988,'500–8,000 USD','Wire']];
 const AV='<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#c9c9c9"/><circle cx="20" cy="16" r="7" fill="#fff"/><path d="M5 40c0-9 6-14 15-14s15 5 15 14z" fill="#fff"/></svg>';
 const $=s=>document.querySelector(s);
 const t=s=>{const i=L.indexOf(S.lang);return i>0&&T[s]?T[s][i-1]:s};
@@ -262,7 +262,7 @@ const up=()=>{const u=val()||0,k=$('#ma').value,q=u/(px[k]*m);$('#mp').textConte
 $('#mv').oninput=$('#ma').onchange=up;up()}
 function drawer(v){dv=v;$('#dr').classList.toggle('on',!!v);$('#ov').classList.toggle('on',!!v);if(!v)return;
 const back=v==='menu'?'':`<button class="mi" data-d="menu">‹ ${t('Back')}</button>`;
-const head=`<div class="dh"><div class="av big">${AV}</div><div class="un">wxxe_user ${flag()}</div></div>`;let b='';
+const head=`<div class="dh"><div class="av big">${AV}</div><div class="un">StrktCQD ${flag()}</div></div>`;let b='';
 if(v==='menu')b=`<button class="mi" data-d="profile">${t('Profile')}</button><button class="mi" data-d="settings">${t('Settings')}</button><a class="mi" href="https://claude.ai" target="_blank" rel="noopener">${t('Credits')}</a>`;
 if(v==='profile')b=`<button class="mi" data-g="wallet"><span>${t('Wallet')}</span><b>${usd(S.cash)}</b></button><label class="lab">${t('Region')}</label><select class="in" id="rg">${REG.map(r=>`<option value="${r[0]}"${r[0]===S.reg?' selected':''}>${r[2]} ${r[1]}</option>`).join('')}</select>`;
 if(v==='settings')b=`<label class="lab">${t('Theme')}</label><div class="seg"><button data-th="dark" aria-pressed="${S.theme==='dark'}">${t('Dark')}</button><button data-th="light" aria-pressed="${S.theme==='light'}">${t('Light')}</button></div><label class="lab">${t('Language')}</label><select class="in" id="lg">${LN.map((n,i)=>`<option value="${L[i]}"${L[i]===S.lang?' selected':''}>${n}</option>`).join('')}</select>`;
