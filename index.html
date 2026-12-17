@@ -276,7 +276,9 @@ const CONFIG={LIVE:true,WS:true,TRADINGVIEW:false,INTERVAL:'1d',
 API:'https://data-api.binance.vision/api/v3',
 WSURL:'wss://data-stream.binance.vision/stream?streams=btcusdt@miniTicker/ethusdt@miniTicker'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const A=()=>/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(S.photo||'')?`<img src="${S.photo}" alt="">`:AV;
+const A = () => (S.photo && S.photo.startsWith('data:image/'))
+  ? `<img src="${S.photo}" alt="">`
+  : AV;
 function photo(f){if(!f||!/^image\//.test(f.type))return;const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(im.width,im.height);c.width=c.height=160;c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,160,160);S.photo=c.toDataURL('image/jpeg',.85);save();render()};im.src=fr.result};fr.readAsDataURL(f)}
 const nv={};
 function num(sel,to,f,txt){const el=$(sel),from=nv[sel]??to,set=v=>txt?el.textContent=f(v):el.innerHTML=f(v);nv[sel]=to;
