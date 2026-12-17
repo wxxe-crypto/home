@@ -276,9 +276,7 @@ const CONFIG={LIVE:true,WS:true,TRADINGVIEW:false,INTERVAL:'1d',
 API:'https://data-api.binance.vision/api/v3',
 WSURL:'wss://data-stream.binance.vision/stream?streams=btcusdt@miniTicker/ethusdt@miniTicker'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const A = () => (S.photo && S.photo.startsWith('data:image/'))
-  ? `<img src="${S.photo}" alt="">`
-  : AV;
+const A=()=>(S.photo&&S.photo.startsWith('data:image/'))?`<img src="${S.photo}" alt="">`:AV;
 function photo(f){if(!f||!/^image\//.test(f.type))return;const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(im.width,im.height);c.width=c.height=160;c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,160,160);S.photo=c.toDataURL('image/jpeg',.85);save();render()};im.src=fr.result};fr.readAsDataURL(f)}
 const nv={};
 function num(sel,to,f,txt){const el=$(sel),from=nv[sel]??to,set=v=>txt?el.textContent=f(v):el.innerHTML=f(v);nv[sel]=to;
@@ -392,7 +390,7 @@ const up=()=>{const u=val()||0,k=$('#ma').value,q=u/(px[k]*m);$('#mp').textConte
 $('#mv').oninput=$('#ma').onchange=up;up()}
 function drawer(v){dv=v;$('#dr').classList.toggle('on',!!v);$('#ov').classList.toggle('on',!!v);if(!v)return;
 const back=v==='menu'?'':`<button class="mi" data-d="menu">‹ ${t('Back')}</button>`;
-const head=`<div class="dh">${v==='profile'?`<label class="av big edit" for="ph" title="Photo">${A()}<i>✎</i></label><input id="ph" type="file" accept="image/*" hidden>`:`<div class="av big">${A()}</div>`}<div class="un">${esc(S.name)} ${flag()}</div></div>`;let b='';
+const head=`<div class="dh">${v==='profile'?`<label class="av big edit" title="Photo" style="position:relative;overflow:hidden">${A()}<i>✎</i><input id="ph" type="file" accept="image/*" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label>`:`<div class="av big">${A()}</div>`}<div class="un">${esc(S.name)} ${flag()}</div></div>`;
 if(v==='menu')b=`<button class="mi" data-d="profile">${t('Profile')}</button><button class="mi" data-d="settings">${t('Settings')}</button><a class="mi" href="https://claude.ai" target="_blank" rel="noopener">${t('Credits')}</a>`;
 if(v==='profile')b=`<label class="lab">${t('Nickname')}</label><input class="in" id="nn" maxlength="20" value="${esc(S.name)}" autocomplete="off">${S.photo?`<button class="mi" data-rp="1" style="margin-top:10px">${t('Remove photo')}</button>`:''}<div style="height:14px"></div><button class="mi" data-g="wallet"><span>${t('Wallet')}</span><b>${usd(S.cash)}</b></button><label class="lab">${t('Region')}</label><select class="in" id="rg">${REG.map(r=>`<option value="${r[0]}"${r[0]===S.reg?' selected':''}>${r[2]} ${r[1]}</option>`).join('')}</select>`;
 if(v==='settings')b=`<label class="lab">${t('Theme')}</label><div class="seg"><button data-th="dark" aria-pressed="${S.theme==='dark'}">${t('Dark')}</button><button data-th="light" aria-pressed="${S.theme==='light'}">${t('Light')}</button></div><label class="lab">${t('Language')}</label><select class="in" id="lg">${LN.map((n,i)=>`<option value="${L[i]}"${L[i]===S.lang?' selected':''}>${n}</option>`).join('')}</select>`;
