@@ -406,7 +406,7 @@ if(buy){if(u>S.cash+1e-9)return t('Not enough funds');S.cash-=u;S.hold[k]+=q}els
 S.hist.unshift([buy?'Buy':'Sell',k,q,new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),u]);return true});
 const up=()=>{const u=val()||0,k=$('#ma').value,q=u/(px[k]*m);$('#mp').textContent=t('You get')+': '+(buy?fq(q,6)+' '+k:usd(u))};
 $('#mv').oninput=$('#ma').onchange=up;up()}
-function drawer(v){dv=v;$('#dr').classList.toggle('on',!!v);$('#ov').classList.toggle('on',!!v);if(!v)return;
+function drawer(v){dv=v;$('#dr').innerHTML=back+head+b;const p=$('#ph');if(p)p.onchange=e=>photo(e.target.files[0])}
 const back=v==='menu'?'':`<button class="mi" data-d="menu">‹ ${t('Back')}</button>`;
 const head=`<div class="dh">${v==='profile'?`<label class="av big edit" title="Photo" style="position:relative;overflow:hidden">${A()}<i>✎</i><input id="ph" type="file" accept="image/*" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label>`:`<div class="av big">${A()}</div>`}<div class="un">${esc(S.name)} ${flag()}</div></div>`;
 if(v==='menu')b=`<button class="mi" data-d="profile">${t('Profile')}</button><button class="mi" data-d="settings">${t('Settings')}</button><a class="mi" href="https://claude.ai" target="_blank" rel="noopener">${t('Credits')}</a>`;
