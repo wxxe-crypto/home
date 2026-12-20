@@ -374,7 +374,7 @@ out(){ls.set('wxxe_sess','')},
 init(){const k=ls.get('wxxe_sess'),r=k&&(SEED[k]||this.users()[k]);if(r)enter(r.u,JSON.parse(ls.get('wxxe_d_'+k)||'null'))}};
 const SB=CONFIG.SUPABASE_URL&&CONFIG.SUPABASE_KEY;
 const BR={s:null,
-h(tok){return{apikey:CONFIG.SUPABASE_KEY,'Content-Type':'application/json',Authorization:'Bearer '+(tok||CONFIG.SUPABASE_KEY)}},
+h(tok){const o={apikey:CONFIG.SUPABASE_KEY,'Content-Type':'application/json'};if(tok)o.Authorization='Bearer '+tok;return o},
 async auth(path,body){const r=await fetch(CONFIG.SUPABASE_URL+'/auth/v1/'+path,{method:'POST',headers:this.h(),body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));
 if(!r.ok||!j.access_token)throw new Error(/registered|exists/i.test(j.msg||j.message||'')?'Username taken':r.ok?'Supabase: turn off "Confirm email"':'Wrong username or password');return j},
 async start(j,u){this.s={t:j.access_token,r:j.refresh_token,id:j.user.id,u};ls.set('wxxe_sb',JSON.stringify(this.s));
