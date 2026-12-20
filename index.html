@@ -204,14 +204,15 @@ label.lab{display:block;margin:14px 0 6px}
 
 <section class="view" id="v-wallet">
 <h1>Wallet</h1><p class="sub">Your assets and their current value.</p>
-<div class="card"><div class="big" id="tot2"></div><div class="assets" id="wfull"></div>
+<div class="card" id="wguest"><h2>Sign in to use your wallet</h2><p class="sub" style="margin-bottom:16px">Create an account to deposit, trade and keep your balance.</p><div class="btns"><button class="btn" data-auth="up">Register</button><button class="btn ghost" data-auth="in">Sign in</button></div></div>
+<div class="card" id="wcard"><div class="big" id="tot2"></div><div class="assets" id="wfull"></div>
 <div class="btns"><button class="btn" data-act="dep">Deposit</button><button class="btn ghost" data-act="wd">Withdraw</button></div></div>
 </section>
 </main>
 
 <footer>
 <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5b53d"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><path d="M20 2l15 9v18l-15 9-15-9V11z" fill="none" stroke="url(#g)" stroke-width="2.6" stroke-linejoin="round"/><path d="M12 13l16 14M28 13L12 27" stroke="url(#g)" stroke-width="3.4" stroke-linecap="round"/></svg>WXXE</div>
-<div>© 2026 WXXE.</div>
+<div>© 2026 WXXE. Sample data.</div>
 </footer>
 
 <div class="ov" id="ov"></div><aside class="dr" id="dr" aria-label="Menu"></aside>
@@ -221,7 +222,7 @@ const C={USDT:['#35d6a0','₮'],BTC:['#f5b53d','₿'],ETH:['#8fa2ff','Ξ']};
 const px={USDT:1,BTC:44009,ETH:1314.82},ch={USDT:0,BTC:-0.73,ETH:-4.69};
 const L=['en','de','es','fr','pl','it'],LN=['English','Deutsch','Español','Français','Polski','Italiano'];
 const REG=[['UA','Ukraine','🇺🇦'],['US','United States','🇺🇸'],['GB','United Kingdom','🇬🇧'],['DE','Germany','🇩🇪'],['ES','Spain','🇪🇸'],['FR','France','🇫🇷'],['PL','Poland','🇵🇱'],['IT','Italy','🇮🇹']];
-const T={"Nickname":["Spitzname","Apodo","Pseudo","Pseudonim","Nickname"],"Remove photo":["Foto entfernen","Quitar foto","Supprimer la photo","Usuń zdjęcie","Rimuovi foto"],"Charts":["Charts","Gráficos","Graphiques","Wykresy","Grafici"],"Daily data · 17 Nov – 16 Dec 2026":["Tagesdaten · 17. Nov – 16. Dez 2026","Datos diarios · 17 nov – 16 dic 2026","Données quotidiennes · 17 nov – 16 déc 2026","Dane dzienne · 17 lis – 16 gru 2026","Dati giornalieri · 17 nov – 16 dic 2026"],"Last":["Letzter","Último","Dernier","Ostatnia","Ultimo"],"Change":["Änderung","Cambio","Variation","Zmiana","Variazione"],"High":["Hoch","Máximo","Haut","Maks.","Massimo"],"Low":["Tief","Mínimo","Bas","Min.","Minimo"],"Source":["Quelle","Fuente","Source","Źródło","Fonte"],"Home":["Start","Inicio","Accueil","Start","Home"],"History":["Verlauf","Historial","Historique","Historia","Cronologia"],"Wallet":["Wallet","Cartera","Portefeuille","Portfel","Portafoglio"],
+const T={"Sign in":["Anmelden","Iniciar sesión","Se connecter","Zaloguj się","Accedi"],"Register":["Registrieren","Registrarse","S’inscrire","Zarejestruj się","Registrati"],"Sign out":["Abmelden","Cerrar sesión","Se déconnecter","Wyloguj się","Esci"],"Username":["Benutzername","Usuario","Nom d’utilisateur","Nazwa użytkownika","Nome utente"],"Password":["Passwort","Contraseña","Mot de passe","Hasło","Password"],"Sign in to use your wallet":["Melde dich an, um dein Wallet zu nutzen","Inicia sesión para usar tu cartera","Connectez-vous pour utiliser votre portefeuille","Zaloguj się, aby korzystać z portfela","Accedi per usare il tuo portafoglio"],"Create an account to deposit, trade and keep your balance.":["Erstelle ein Konto, um einzuzahlen, zu handeln und dein Guthaben zu behalten.","Crea una cuenta para depositar, operar y conservar tu saldo.","Créez un compte pour déposer, trader et conserver votre solde.","Utwórz konto, aby wpłacać, handlować i zachować saldo.","Crea un account per depositare, scambiare e conservare il saldo."],"Wrong username or password":["Falscher Benutzername oder falsches Passwort","Usuario o contraseña incorrectos","Nom d’utilisateur ou mot de passe incorrect","Nieprawidłowa nazwa użytkownika lub hasło","Nome utente o password errati"],"Username taken":["Benutzername vergeben","Nombre de usuario en uso","Nom d’utilisateur déjà pris","Nazwa jest zajęta","Nome utente già in uso"],"Username: 3–20 letters, digits or _":["Benutzername: 3–20 Buchstaben, Ziffern oder _","Usuario: 3–20 letras, dígitos o _","Nom : 3–20 lettres, chiffres ou _","Nazwa: 3–20 liter, cyfr lub _","Nome utente: 3–20 lettere, cifre o _"],"Password: at least 8 characters":["Passwort: mindestens 8 Zeichen","Contraseña: mínimo 8 caracteres","Mot de passe : 8 caractères minimum","Hasło: co najmniej 8 znaków","Password: almeno 8 caratteri"],"Nickname":["Spitzname","Apodo","Pseudo","Pseudonim","Nickname"],"Remove photo":["Foto entfernen","Quitar foto","Supprimer la photo","Usuń zdjęcie","Rimuovi foto"],"Charts":["Charts","Gráficos","Graphiques","Wykresy","Grafici"],"Daily data · 17 Nov – 16 Dec 2026":["Tagesdaten · 17. Nov – 16. Dez 2026","Datos diarios · 17 nov – 16 dic 2026","Données quotidiennes · 17 nov – 16 déc 2026","Dane dzienne · 17 lis – 16 gru 2026","Dati giornalieri · 17 nov – 16 dic 2026"],"Last":["Letzter","Último","Dernier","Ostatnia","Ultimo"],"Change":["Änderung","Cambio","Variation","Zmiana","Variazione"],"High":["Hoch","Máximo","Haut","Maks.","Massimo"],"Low":["Tief","Mínimo","Bas","Min.","Minimo"],"Source":["Quelle","Fuente","Source","Źródło","Fonte"],"Home":["Start","Inicio","Accueil","Start","Home"],"History":["Verlauf","Historial","Historique","Historia","Cronologia"],"Wallet":["Wallet","Cartera","Portefeuille","Portfel","Portafoglio"],
 "Welcome back":["Willkommen zurück","Bienvenido de nuevo","Bon retour","Witaj ponownie","Bentornato"],
 "Balance, market and trades in one place.":["Guthaben, Markt und Trades an einem Ort.","Saldo, mercado y operaciones en un solo lugar.","Solde, marché et transactions au même endroit.","Saldo, rynek i transakcje w jednym miejscu.","Saldo, mercato e operazioni in un unico posto."],
 "Total balance":["Gesamtguthaben","Saldo total","Solde total","Saldo całkowite","Saldo totale"],
@@ -252,11 +253,11 @@ const T={"Nickname":["Spitzname","Apodo","Pseudo","Pseudonim","Nickname"],"Remov
 "Enter an amount":["Betrag eingeben","Introduce un importe","Saisissez un montant","Wpisz kwotę","Inserisci un importo"],
 "Done":["Erledigt","Hecho","Terminé","Gotowe","Fatto"],"today":["heute","hoy","aujourd’hui","dziś","oggi"],
 "Bank transfer":["Überweisung","Transferencia","Virement","Przelew","Bonifico"],"Card":["Karte","Tarjeta","Carte","Karta","Carta"],
-"© 2026 WXXE.":["© 2026 WXXE.","© 2026 WXXE.","© 2026 WXXE.","© 2026 WXXE.","© 2026 WXXE."]};
-const S={cash:22,hold:{USDT:2447.75,BTC:0,ETH:0},theme:'dark',lang:'en',reg:'UA',name:'StrktCQD',photo:'',hist:[['Buy','USDT',230.73,'Dec 16, 2026'],['Sell','USDT', 204.12,'Dec 14, 2026'],['Buy','USDT',103.49,'Dec 9, 2026'],['Sell','BTC', .006,'Dec 9, 2026'],['Buy','BTC',.004,'Dec 5, 2026'],['Buy','BTC',.002,'Dec 4, 2026']].map(h=>[...h,h[2]*px[h[1]]])};
-try{Object.assign(S,JSON.parse(localStorage.getItem('wxxe')||'{}'))}catch(e){}
-const save=()=>{try{localStorage.setItem('wxxe',JSON.stringify(S))}catch(e){}};
-const offers=[['Oorcc',1.015,'100–5,000 USD','Bank transfer'],['CryptoMania',0.987,'50–2,500 USD','Card'],['NxN',1.001,'200–10,000 USD','Bank transfer'],['KyivXE',1.006,'20–1,000 USD','Card'],['Orbit24',0.994,'500–8,000 USD','Bank transfer']];
+"© 2026 WXXE. Sample data.":["© 2026 WXXE. Beispieldaten.","© 2026 WXXE. Datos de ejemplo.","© 2026 WXXE. Données d’exemple.","© 2026 WXXE. Dane przykładowe.","© 2026 WXXE. Dati di esempio."]};
+const S={cash:0,hold:{USDT:0,BTC:0,ETH:0},theme:'dark',lang:'en',reg:'UA',name:'Guest',photo:'',user:null,hist:[]};
+try{Object.assign(S,JSON.parse(localStorage.getItem('wxxe_p')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('wxxe_p',JSON.stringify({theme:S.theme,lang:S.lang,reg:S.reg}))}catch(e){}if(S.user)B.save()};
+const offers=[['AlexTrade',1.001,'100–5,000 USD','Bank transfer'],['CryptoMira',1.003,'50–2,500 USD','Card'],['NordPay',1.004,'200–10,000 USD','Bank transfer'],['KyivFX',1.006,'20–1,000 USD','Card'],['Orbit24',1.008,'500–8,000 USD','Bank transfer']];
 const AV='<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#c9c9c9"/><circle cx="20" cy="16" r="7" fill="#fff"/><path d="M5 40c0-9 6-14 15-14s15 5 15 14z" fill="#fff"/></svg>';
 const $=s=>document.querySelector(s);
 const t=s=>{const i=L.indexOf(S.lang);return i>0&&T[s]?T[s][i-1]:s};
@@ -272,12 +273,12 @@ const tn=[];{const w=document.createTreeWalker(document.body,4);let n;while(n=w.
    WS          – stream live price ticks over WebSocket (BTC, ETH)
    TRADINGVIEW – replace the built-in chart with the TradingView widget
    API/WSURL   – swap for https://api.binance.com/api/v3 if you prefer the main domain */
-const CONFIG={LIVE:true,WS:true,TRADINGVIEW:false,INTERVAL:'1d',
+const CONFIG={LIVE:true,WS:true,TRADINGVIEW:false,INTERVAL:'1d',SUPABASE_URL:'',SUPABASE_KEY:'',
 API:'https://data-api.binance.vision/api/v3',
 WSURL:'wss://data-stream.binance.vision/stream?streams=btcusdt@miniTicker/ethusdt@miniTicker'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const A=()=>/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(S.photo||'')?`<img src="${S.photo}" alt="">`:AV;
-function photo(f){if(!f||!/^image\//.test(f.type))return;const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(im.width,im.height);c.width=c.height=160;c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,160,160);S.photo=c.toDataURL('image/jpeg',.85);save();render()};im.src=fr.result};fr.readAsDataURL(f)}
+function photo(f){if(!S.user){drawer(null);authModal('in');return}if(!f||!/^image\//.test(f.type))return;const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(im.width,im.height);c.width=c.height=160;c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,160,160);S.photo=c.toDataURL('image/jpeg',.85);save();render()};im.src=fr.result};fr.readAsDataURL(f)}
 const nv={};
 function num(sel,to,f,txt){const el=$(sel),from=nv[sel]??to,set=v=>txt?el.textContent=f(v):el.innerHTML=f(v);nv[sel]=to;
 if(from===to||matchMedia('(prefers-reduced-motion:reduce)').matches)return set(to);
@@ -353,6 +354,47 @@ canim=true;render();
 if(CONFIG.WS)try{const ws=new WebSocket(CONFIG.WSURL);ws.onmessage=m=>{const d=JSON.parse(m.data).data,a=d.s.slice(0,3),c=+d.c;px[a]=c;ch[a]=(c/+d.o-1)*100;const P=CH[a].p,q=P[P.length-1];if(q&&live[a]&&iv==='1d'){q.c=c;q.h=Math.max(q.h,c);q.l=Math.min(q.l,c)}rr()}}catch(e){}}
 $('#cseg').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;ca=b.dataset.a;canim=true;chart();if(Object.keys(live).length)go(ca)};
 $('#civ').onclick=e=>{const b=e.target.closest('[data-i]');if(!b||b.dataset.i===iv)return;iv=b.dataset.i;go(ca)};
+/* ----- Accounts. Without Supabase keys the "database" is this browser's localStorage (per device).
+   With CONFIG.SUPABASE_URL + SUPABASE_KEY set, accounts and balances live in your Supabase project (all devices). ----- */
+const SEED={"strktcqd": {"u": "StrktCQD", "s": "173070c3fdc7c144df87c439b91fe5bf", "h": "20e715c81d3068a6ef3b55189042458f9e98427d7c04d0f3a63e9b31e6e01cc9", "it": 150000}};
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const unhex=s=>Uint8Array.from(s.match(/../g),x=>parseInt(x,16));
+async function kdf(p,s,it){if(!window.crypto||!crypto.subtle)throw new Error('Open the site over https');const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']);return hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:unhex(s),iterations:it},k,256))}
+const stOK=(()=>{try{localStorage.setItem('_t','1');localStorage.removeItem('_t');return true}catch(e){return false}})();
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const ACC=()=>({cash:S.cash,hold:S.hold,hist:S.hist,name:S.name,photo:S.photo,reg:S.reg,theme:S.theme,lang:S.lang});
+const ZERO=()=>({cash:0,hold:{USDT:0,BTC:0,ETH:0},hist:[],name:'Guest',photo:''});
+function enter(u,data){Object.assign(S,ZERO(),data||{},{user:u});if(S.name==='Guest')S.name=u}
+const BL={
+users(){try{return JSON.parse(ls.get('wxxe_users')||'{}')}catch(e){return {}}},
+async login(u,p){const k=u.toLowerCase(),r=SEED[k]||this.users()[k];if(!r||await kdf(p,r.s,r.it)!==r.h)throw new Error('Wrong username or password');ls.set('wxxe_sess',k);enter(r.u,JSON.parse(ls.get('wxxe_d_'+k)||'null'))},
+async register(u,p){const k=u.toLowerCase(),us=this.users();if(SEED[k]||us[k])throw new Error('Username taken');const s=hex(crypto.getRandomValues(new Uint8Array(16)));us[k]={u,s,h:await kdf(p,s,150000),it:150000};ls.set('wxxe_users',JSON.stringify(us));ls.set('wxxe_sess',k);enter(u,null)},
+save(){ls.set('wxxe_d_'+S.user.toLowerCase(),JSON.stringify(ACC()))},
+out(){ls.set('wxxe_sess','')},
+init(){const k=ls.get('wxxe_sess'),r=k&&(SEED[k]||this.users()[k]);if(r)enter(r.u,JSON.parse(ls.get('wxxe_d_'+k)||'null'))}};
+const SB=CONFIG.SUPABASE_URL&&CONFIG.SUPABASE_KEY;
+const BR={s:null,
+h(tok){return{apikey:CONFIG.SUPABASE_KEY,'Content-Type':'application/json',Authorization:'Bearer '+(tok||CONFIG.SUPABASE_KEY)}},
+async auth(path,body){const r=await fetch(CONFIG.SUPABASE_URL+'/auth/v1/'+path,{method:'POST',headers:this.h(),body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));
+if(!r.ok||!j.access_token)throw new Error(/registered|exists/i.test(j.msg||j.message||'')?'Username taken':r.ok?'Supabase: turn off "Confirm email"':'Wrong username or password');return j},
+async start(j,u){this.s={t:j.access_token,r:j.refresh_token,id:j.user.id,u};ls.set('wxxe_sb',JSON.stringify(this.s));
+const r=await fetch(`${CONFIG.SUPABASE_URL}/rest/v1/accounts?select=data&id=eq.${j.user.id}`,{headers:this.h(j.access_token)});const d=r.ok?(await r.json())[0]:null;enter(u,d&&d.data)},
+async login(u,p){await this.start(await this.auth('token?grant_type=password',{email:u.toLowerCase()+'@wxxe.app',password:p}),u)},
+async register(u,p){await this.start(await this.auth('signup',{email:u.toLowerCase()+'@wxxe.app',password:p}),u)},
+save(){const s=this.s;if(!s)return;fetch(CONFIG.SUPABASE_URL+'/rest/v1/accounts',{method:'POST',headers:{...this.h(s.t),Prefer:'resolution=merge-duplicates'},body:JSON.stringify({id:s.id,data:ACC()})}).catch(()=>{})},
+out(){this.s=null;ls.set('wxxe_sb','')},
+async init(){try{const s=JSON.parse(ls.get('wxxe_sb')||'null');if(!s)return;await this.start(await this.auth('token?grant_type=refresh_token',{refresh_token:s.r}),s.u);render()}catch(e){}}};
+const B=SB?BR:BL;
+function signOut(){B.out();const p={theme:S.theme,lang:S.lang,reg:S.reg};Object.assign(S,ZERO(),p,{user:null});drawer(null);render();toast(t('Done'))}
+function authModal(m){m=m==='up'?'up':'in';
+modal(t(m==='in'?'Sign in':'Register'),`${!stOK&&!SB?'<p class="lab" style="color:var(--down)">Browser storage is blocked in this window, so accounts cannot be saved. Open the site in a normal browser tab.</p>':''}<div class="seg" id="am" style="margin:12px 0 0"><button data-m="in" aria-pressed="${m==='in'}">${t('Sign in')}</button><button data-m="up" aria-pressed="${m==='up'}">${t('Register')}</button></div><label class="lab">${t('Username')}</label><input class="in" id="au" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20"><label class="lab">${t('Password')}</label><input class="in" id="ap" type="password" autocomplete="${m==='in'?'current-password':'new-password'}">`,async()=>{
+const u=$('#au').value.trim(),p=$('#ap').value;
+if(m==='up'){if(!/^[A-Za-z0-9_]{3,20}$/.test(u))return t('Username: 3–20 letters, digits or _');if(p.length<8)return t('Password: at least 8 characters')}
+else if(!u||!p)return t('Wrong username or password');
+try{await B[m==='in'?'login':'register'](u,p)}catch(e){return t(e.message)}return true});
+$('#am').onclick=e=>{const b=e.target.closest('[data-m]');if(b&&b.dataset.m!==m)authModal(b.dataset.m)}}
+document.addEventListener('click',e=>{const a=e.target.closest('#wguest [data-auth]');if(a)authModal(a.dataset.auth)});
+B.init();
 setTimeout(liveInit,0);
 function spark(k,up){const v=k==='USDT'?[1,1]:D[k].slice(-14).map(r=>r[3]),mn=Math.min(...v),mx=Math.max(...v),rg=(mx-mn)||1,p=v.map((x,i)=>(i*84/(v.length-1)).toFixed(1)+','+(28-(x-mn)/rg*24-(mx===mn?12:0)).toFixed(1));
 return `<svg class="sp" viewBox="0 0 84 32" aria-hidden="true"><polyline points="${p.join(' ')}" fill="none" stroke="${up?'#35d6a0':'#ff5d73'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
@@ -363,25 +405,25 @@ document.documentElement.dataset.theme=S.theme;document.documentElement.lang=S.l
 tn.forEach(([n,o,s])=>n.nodeValue=o.replace(s,t(s)));
 $('#avb').innerHTML=A();num('#chip',S.cash,usd,1);
 num('#tot',tv(),v=>usd(v)+'<small>USD</small>');num('#tot2',tv(),v=>usd(v)+'<small>USD</small>');
-{const d=Object.keys(px).reduce((s,k)=>s+S.hold[k]*px[k]*ch[k]/(100+ch[k]),0)/tv()*100,e=$('#dchg');e.textContent=(d>=0?'+':'')+d.toFixed(2)+'% '+t('today');e.className='chg '+(d>=0?'up':'down')}
+{const d=Object.keys(px).reduce((s,k)=>s+S.hold[k]*px[k]*ch[k]/(100+ch[k]),0)/(tv()||1)*100,e=$('#dchg');e.textContent=(d>=0?'+':'')+d.toFixed(2)+'% '+t('today');e.className='chg '+(d>=0?'up':'down')}
 const cr=`<div class="row"><div class="coin" style="background:#35d6a0">$</div><div class="grow"><b>USD</b><div class="lab">${t('Cash balance')}</div></div><div class="r"><b>${usd(S.cash)}</b></div></div>`;
 const wr=k=>`<div class="row">${ico(k)}<div class="grow"><b>${k}</b><div class="lab">${price(k)}</div></div><div class="r"><b>${fq(S.hold[k])}</b><div class="lab">${usd(S.hold[k]*px[k])}</div></div></div>`;
 $('#wprev').innerHTML=$('#wfull').innerHTML=cr+Object.keys(px).map(wr).join('');
 const hr=x=>`<tr><td><span class="pill ${x[0].toLowerCase()}">${t(x[0])}</span></td><td><b>${x[1]}</b></td><td>${fq(x[2],6)}</td><td class="lab">${x[3]}</td><td>${usd(x[4])}</td></tr>`;
 $('#hprev').innerHTML=S.hist.slice(0,4).map(hr).join('');$('#hfull').innerHTML=S.hist.map(hr).join('');
 $('#offers').innerHTML=offers.map(([n,p,l,m],i)=>`<tr><td><b>${n}</b></td><td>$${(side==='buy'?p:2-p).toFixed(3)}</td><td class="lab">${l}</td><td>${t(m)}</td><td><button class="btn" data-o="${i}" style="padding:7px 18px">${t(side==='buy'?'Buy':'Sell')} USDT</button></td></tr>`).join('');
-rates();chart();moveInd();if(dv)drawer(dv)}
+$('#wguest').hidden=!!S.user;$('#wcard').hidden=!S.user;rates();chart();moveInd();if(dv)drawer(dv)}
 function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)}
 const cm=()=>$('#md').classList.remove('on');
 function modal(title,body,ok){$('#mc').innerHTML=`<h2>${title}</h2>${body}<div class="err" id="me"></div><div class="btns" style="margin-top:12px"><button class="btn ghost" id="mx">${t('Cancel')}</button><button class="btn" id="mo">${t('Confirm')}</button></div>`;
 $('#md').classList.add('on');$('#mx').onclick=cm;
-$('#mo').onclick=()=>{const r=ok();if(r===true){save();render();cm();toast(t('Done'))}else $('#me').textContent=r}}
+$('#mo').onclick=async()=>{const r=await ok();if(r===true){save();render();cm();toast(t('Done'))}else $('#me').textContent=r}}
 const amtF=()=>`<label class="lab">${t('Amount (USD)')}</label><input class="in" id="mv" type="number" inputmode="decimal" min="0" placeholder="0.00">`;
 const val=()=>+$('#mv').value;
-function cashModal(dep){modal(t(dep?'Deposit':'Withdraw'),(dep?`<label class="lab">${t('Cardholder name')}</label><input class="in" autocomplete="off" placeholder="John Smith"><label class="lab">${t('Card number')}</label><input class="in" id="cn" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000">`:'')+amtF(),()=>{
+function cashModal(dep){if(!S.user)return authModal('in');modal(t(dep?'Deposit':'Withdraw'),(dep?`<label class="lab">${t('Cardholder name')}</label><input class="in" autocomplete="off" placeholder="John Smith"><label class="lab">${t('Card number')}</label><input class="in" id="cn" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000">`:'')+amtF(),()=>{
 const u=val();if(!(u>0))return t('Enter an amount');if(!dep&&u>S.cash)return t('Not enough funds');S.cash+=dep?u:-u;return true});
 const c=$('#cn');if(c)c.oninput=()=>c.value=c.value.replace(/\D/g,'').slice(0,16).replace(/(.{4})/g,'$1 ').trim()}
-function tradeModal(i){const o=offers[i],buy=side==='buy',m=buy?o[1]:2-o[1];
+function tradeModal(i){if(!S.user)return authModal('in');const o=offers[i],buy=side==='buy',m=buy?o[1]:2-o[1];
 modal(`${t(buy?'Buy':'Sell')} · ${o[0]}`,`<label class="lab">${t('Asset')}</label><select class="in" id="ma">${Object.keys(px).map(a=>`<option>${a}</option>`).join('')}</select>${amtF()}<div class="lab" id="mp" style="margin-top:10px"></div>`,()=>{
 const u=val(),k=$('#ma').value,q=u/(px[k]*m);if(!(u>0))return t('Enter an amount');
 if(buy){if(u>S.cash+1e-9)return t('Not enough funds');S.cash-=u;S.hold[k]+=q}else{if(q>S.hold[k]+1e-12)return t('Not enough funds');S.hold[k]-=q;S.cash+=u}
@@ -390,16 +432,16 @@ const up=()=>{const u=val()||0,k=$('#ma').value,q=u/(px[k]*m);$('#mp').textConte
 $('#mv').oninput=$('#ma').onchange=up;up()}
 function drawer(v){dv=v;$('#dr').classList.toggle('on',!!v);$('#ov').classList.toggle('on',!!v);if(!v)return;
 const back=v==='menu'?'':`<button class="mi" data-d="menu">‹ ${t('Back')}</button>`;
-const head=`<div class="dh">${v==='profile'?`<label class="av big edit" for="ph" title="Photo">${A()}<i>✎</i></label><input id="ph" type="file" accept="image/*" hidden>`:`<div class="av big">${A()}</div>`}<div class="un">${esc(S.name)} ${flag()}</div></div>`;let b='';
-if(v==='menu')b=`<button class="mi" data-d="profile">${t('Profile')}</button><button class="mi" data-d="settings">${t('Settings')}</button><a class="mi" href="https://claude.ai" target="_blank" rel="noopener">${t('Credits')}</a>`;
+const head=`<div class="dh">${v==='profile'&&S.user?`<label class="av big edit" for="ph" title="Photo">${A()}<i>✎</i></label><input id="ph" type="file" accept="image/*" hidden>`:`<div class="av big">${A()}</div>`}<div class="un">${esc(S.name)} ${flag()}</div></div>`;let b='';
+if(v==='menu')b=`${S.user?`<button class="mi" data-out="1">${t('Sign out')}</button>`:`<button class="mi" data-auth="in">${t('Sign in')} / ${t('Register')}</button>`}<button class="mi" data-d="profile">${t('Profile')}</button><button class="mi" data-d="settings">${t('Settings')}</button><a class="mi" href="https://claude.ai" target="_blank" rel="noopener">${t('Credits')}</a>`;
 if(v==='profile')b=`<label class="lab">${t('Nickname')}</label><input class="in" id="nn" maxlength="20" value="${esc(S.name)}" autocomplete="off">${S.photo?`<button class="mi" data-rp="1" style="margin-top:10px">${t('Remove photo')}</button>`:''}<div style="height:14px"></div><button class="mi" data-g="wallet"><span>${t('Wallet')}</span><b>${usd(S.cash)}</b></button><label class="lab">${t('Region')}</label><select class="in" id="rg">${REG.map(r=>`<option value="${r[0]}"${r[0]===S.reg?' selected':''}>${r[2]} ${r[1]}</option>`).join('')}</select>`;
 if(v==='settings')b=`<label class="lab">${t('Theme')}</label><div class="seg"><button data-th="dark" aria-pressed="${S.theme==='dark'}">${t('Dark')}</button><button data-th="light" aria-pressed="${S.theme==='light'}">${t('Light')}</button></div><label class="lab">${t('Language')}</label><select class="in" id="lg">${LN.map((n,i)=>`<option value="${L[i]}"${L[i]===S.lang?' selected':''}>${n}</option>`).join('')}</select>`;
 $('#dr').innerHTML=back+head+b}
 $('#avb').onclick=()=>drawer('menu');$('#ov').onclick=()=>drawer(null);$('#chip').onclick=()=>location.hash='#wallet';
 addEventListener('keydown',e=>{if(e.key==='Escape'){drawer(null);cm()}});
-$('#dr').onclick=e=>{const b=e.target.closest('[data-d],[data-g],[data-th],[data-rp]');if(!b)return;
-if(b.dataset.d)drawer(b.dataset.d);else if(b.dataset.g){location.hash='#'+b.dataset.g;drawer(null)}else if(b.dataset.rp){S.photo='';save();render()}else{S.theme=b.dataset.th;save();render()}};
-$('#dr').onchange=e=>{const i=e.target.id;if(i==='rg')S.reg=e.target.value;else if(i==='lg')S.lang=e.target.value;else if(i==='nn')S.name=e.target.value.trim().slice(0,20)||'wxxe_user';else if(i==='ph'){photo(e.target.files[0]);return}save();render()};
+$('#dr').onclick=e=>{const b=e.target.closest('[data-d],[data-g],[data-th],[data-rp],[data-out],[data-auth]');if(!b)return;
+if(b.dataset.d)drawer(b.dataset.d);else if(b.dataset.g){location.hash='#'+b.dataset.g;drawer(null)}else if(b.dataset.out){signOut()}else if(b.dataset.auth){drawer(null);authModal(b.dataset.auth)}else if(b.dataset.rp){S.photo='';save();render()}else{S.theme=b.dataset.th;save();render()}};
+$('#dr').onchange=e=>{const i=e.target.id;if(i==='rg')S.reg=e.target.value;else if(i==='lg')S.lang=e.target.value;else if(i==='nn'){if(!S.user){drawer(null);authModal('in');return}S.name=e.target.value.trim().slice(0,20)||S.user}else if(i==='ph'){photo(e.target.files[0]);return}save();render()};
 $('#md').onclick=e=>{if(e.target.id==='md')cm()};
 $('#offers').onclick=e=>{const b=e.target.closest('[data-o]');if(b)tradeModal(+b.dataset.o)};
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(a)cashModal(a.dataset.act==='dep')});
