@@ -115,7 +115,7 @@ label.lab{display:block;margin:14px 0 6px}
 .mc{width:100%;max-width:400px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;max-height:90vh;overflow:auto}
 .mc h2{margin-bottom:4px}
 .err{color:var(--down);min-height:20px;margin-top:8px;font-size:14px}
-.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--text);color:var(--bg);padding:10px 20px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+.toast{max-width:90vw;text-align:center;position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--text);color:var(--bg);padding:10px 20px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:50}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .hero{color:#fff}.hero .lab{color:#9aa3c4}.hero .row{border-color:rgba(255,255,255,.1)}
 :root[data-theme=light]{--bg:#f3f5fb;--panel:#fff;--panel2:#edf0f8;--line:#dfe4f0;--text:#0b0e18;--mute:#5d6685;color-scheme:light}
@@ -378,16 +378,18 @@ h(tok){const o={apikey:CONFIG.SUPABASE_KEY,'Content-Type':'application/json'};if
 async auth(path,body){const r=await fetch(CONFIG.SUPABASE_URL+'/auth/v1/'+path,{method:'POST',headers:this.h(),body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));
 if(!r.ok||!j.access_token)throw new Error(/registered|exists/i.test(j.msg||j.message||'')?'Username taken':r.ok?'Supabase: turn off "Confirm email"':'Wrong username or password');return j},
 async start(j,u){this.s={t:j.access_token,r:j.refresh_token,id:j.user.id,u};ls.set('wxxe_sb',JSON.stringify(this.s));
-const r=await fetch(`${CONFIG.SUPABASE_URL}/rest/v1/accounts?select=data&id=eq.${j.user.id}`,{headers:this.h(j.access_token)});const d=r.ok?(await r.json())[0]:null;enter(u,d&&d.data)},
+const r=await fetch(`${CONFIG.SUPABASE_URL}/rest/v1/accounts?select=data&id=eq.${j.user.id}`,{headers:this.h(j.access_token)});if(!r.ok){const j=await r.json().catch(()=>({}));toast('Cloud load failed: '+(j.message||r.status))}const d=r.ok?(await r.json())[0]:null;enter(u,d&&d.data)},
 async login(u,p){await this.start(await this.auth('token?grant_type=password',{email:u.toLowerCase()+'@wxxe.app',password:p}),u)},
 async register(u,p){await this.start(await this.auth('signup',{email:u.toLowerCase()+'@wxxe.app',password:p}),u)},
-save(){const s=this.s;if(!s)return;fetch(CONFIG.SUPABASE_URL+'/rest/v1/accounts',{method:'POST',headers:{...this.h(s.t),Prefer:'resolution=merge-duplicates'},body:JSON.stringify({id:s.id,data:ACC()})}).catch(()=>{})},
+async save(retry){const s=this.s;if(!s)return;try{const r=await fetch(CONFIG.SUPABASE_URL+'/rest/v1/accounts',{method:'POST',headers:{...this.h(s.t),Prefer:'resolution=merge-duplicates'},body:JSON.stringify({id:s.id,data:ACC()})});
+if(r.status===401&&!retry){try{const j=await this.auth('token?grant_type=refresh_token',{refresh_token:s.r});this.s={...s,t:j.access_token,r:j.refresh_token};ls.set('wxxe_sb',JSON.stringify(this.s));return this.save(1)}catch(e){}}
+if(!r.ok){const j=await r.json().catch(()=>({}));toast('Cloud save failed: '+(j.message||r.status))}}catch(e){toast('Cloud save failed: '+e.message)}},
 out(){this.s=null;ls.set('wxxe_sb','')},
 async init(){try{const s=JSON.parse(ls.get('wxxe_sb')||'null');if(!s)return;await this.start(await this.auth('token?grant_type=refresh_token',{refresh_token:s.r}),s.u);render()}catch(e){}}};
 const B=SB?BR:BL;
 function signOut(){B.out();const p={theme:S.theme,lang:S.lang,reg:S.reg};Object.assign(S,ZERO(),p,{user:null});drawer(null);render();toast(t('Done'))}
 function authModal(m){m=m==='up'?'up':'in';
-modal(t(m==='in'?'Sign in':'Register'),`${!stOK&&!SB?'<p class="lab" style="color:var(--down)">Browser storage is blocked in this window, so accounts cannot be saved. Open the site in a normal browser tab.</p>':''}<div class="seg" id="am" style="margin:12px 0 0"><button data-m="in" aria-pressed="${m==='in'}">${t('Sign in')}</button><button data-m="up" aria-pressed="${m==='up'}">${t('Register')}</button></div><label class="lab">${t('Username')}</label><input class="in" id="au" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20"><label class="lab">${t('Password')}</label><input class="in" id="ap" type="password" autocomplete="${m==='in'?'current-password':'new-password'}">`,async()=>{
+modal(t(m==='in'?'Sign in':'Register'),`${!stOK&&!SB?'<p class="lab" style="color:var(--down)">Browser storage is blocked in this window, so accounts cannot be saved. Open the site in a normal browser tab.</p>':''}<p class="lab" style="margin:8px 0 0">${SB?'☁ Cloud database (all devices)':'This device only (no database configured)'}</p><div class="seg" id="am" style="margin:12px 0 0"><button data-m="in" aria-pressed="${m==='in'}">${t('Sign in')}</button><button data-m="up" aria-pressed="${m==='up'}">${t('Register')}</button></div><label class="lab">${t('Username')}</label><input class="in" id="au" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20"><label class="lab">${t('Password')}</label><input class="in" id="ap" type="password" autocomplete="${m==='in'?'current-password':'new-password'}">`,async()=>{
 const u=$('#au').value.trim(),p=$('#ap').value;
 if(m==='up'){if(!/^[A-Za-z0-9_]{3,20}$/.test(u))return t('Username: 3–20 letters, digits or _');if(p.length<8)return t('Password: at least 8 characters')}
 else if(!u||!p)return t('Wrong username or password');
@@ -413,7 +415,7 @@ const hr=x=>`<tr><td><span class="pill ${x[0].toLowerCase()}">${t(x[0])}</span><
 $('#hprev').innerHTML=S.hist.slice(0,4).map(hr).join('');$('#hfull').innerHTML=S.hist.map(hr).join('');
 $('#offers').innerHTML=offers.map(([n,p,l,m],i)=>`<tr><td><b>${n}</b></td><td>$${(side==='buy'?p:2-p).toFixed(3)}</td><td class="lab">${l}</td><td>${t(m)}</td><td><button class="btn" data-o="${i}" style="padding:7px 18px">${t(side==='buy'?'Buy':'Sell')} USDT</button></td></tr>`).join('');
 $('#wguest').hidden=!!S.user;$('#wcard').hidden=!S.user;rates();chart();moveInd();if(dv)drawer(dv)}
-function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)}
+function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),m.length>24?5000:1800)}
 const cm=()=>$('#md').classList.remove('on');
 function modal(title,body,ok){$('#mc').innerHTML=`<h2>${title}</h2>${body}<div class="err" id="me"></div><div class="btns" style="margin-top:12px"><button class="btn ghost" id="mx">${t('Cancel')}</button><button class="btn" id="mo">${t('Confirm')}</button></div>`;
 $('#md').classList.add('on');$('#mx').onclick=cm;
