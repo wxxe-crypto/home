@@ -124,7 +124,6 @@ label.lab{display:block;margin:14px 0 6px}
 :root[data-theme=light] .tab,:root[data-theme=light] .logo{color:var(--text)}
 :root[data-theme=light] .tab[aria-selected=true]{background:var(--panel2)}
 :root[data-theme=light] .btn.ghost{background:var(--panel2);color:var(--text)}
-:root[data-theme=light] .hero .btn.ghost{background:rgba(255,255,255,.14);color:#fff}
 :root[data-theme=light] .seg button[aria-pressed=true]{background:var(--text);color:var(--bg)}
 .chd{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
 .cv svg{width:100%;height:auto;display:block;touch-action:pan-y}
@@ -155,6 +154,13 @@ label.lab{display:block;margin:14px 0 6px}
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 .an .fa{animation:fade .9s both}
 @keyframes fade{from{opacity:0}}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-bottom:14px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:40px;padding:0 16px;border-radius:999px;background:var(--panel2);color:var(--mute);font-weight:700;border:1px solid var(--line)}
+.chips button[aria-pressed=true]{background:var(--gold);color:#1a1206;border-color:transparent}
+:root[data-theme=light] .hero{background:linear-gradient(145deg,#fff 0,#eef2ff 60%,#fff3dc 130%);border-color:var(--line);color:var(--text)}
+:root[data-theme=light] .hero .lab{color:var(--mute)}
+:root[data-theme=light] .hero .row{border-color:var(--line)}
 </style>
 </head>
 <body>
@@ -182,6 +188,7 @@ label.lab{display:block;margin:14px 0 6px}
 
 <section class="view" id="v-p2p">
 <h1>P2P</h1><p class="sub">Trade directly with verified merchants.</p>
+<div class="chips" id="pa"></div>
 <div class="seg"><button aria-pressed="true" data-s="buy">Buy</button><button aria-pressed="false" data-s="sell">Sell</button></div>
 <div class="card"><div class="scroll"><table><thead><tr><th>Merchant</th><th>Price</th><th>Limit</th><th>Pay with</th><th></th></tr></thead><tbody id="offers"></tbody></table></div></div>
 </section>
@@ -218,11 +225,11 @@ label.lab{display:block;margin:14px 0 6px}
 <div class="ov" id="ov"></div><aside class="dr" id="dr" aria-label="Menu"></aside>
 <div class="md" id="md"><div class="mc" id="mc"></div></div><div class="toast" id="toast" role="status"></div>
 <script>
-const C={USDT:['#35d6a0','₮'],BTC:['#f5b53d','₿'],ETH:['#8fa2ff','Ξ']};
-const px={USDT:1,BTC:44009,ETH:1314.82},ch={USDT:0,BTC:-0.73,ETH:-4.69};
+const C={USDT:['#35d6a0','₮'],BTC:['#f5b53d','₿'],ETH:['#8fa2ff','Ξ'],BNB:['#f3ba2f','B'],SOL:['#9b7bff','S'],TON:['#3aa0ff','T'],XRP:['#9aa3b5','X']};
+const px={USDT:1,BTC:44009,ETH:1314.82,BNB:405,SOL:55,TON:1.2,XRP:.69},ch={USDT:0,BTC:-0.73,ETH:-4.69,BNB:-1.1,SOL:-2.3,TON:-1.6,XRP:-.9};
 const L=['en','de','es','fr','pl','it'],LN=['English','Deutsch','Español','Français','Polski','Italiano'];
 const REG=[['UA','Ukraine','🇺🇦'],['US','United States','🇺🇸'],['GB','United Kingdom','🇬🇧'],['DE','Germany','🇩🇪'],['ES','Spain','🇪🇸'],['FR','France','🇫🇷'],['PL','Poland','🇵🇱'],['IT','Italy','🇮🇹']];
-const T={"Sign in":["Anmelden","Iniciar sesión","Se connecter","Zaloguj się","Accedi"],"Register":["Registrieren","Registrarse","S’inscrire","Zarejestruj się","Registrati"],"Sign out":["Abmelden","Cerrar sesión","Se déconnecter","Wyloguj się","Esci"],"Username":["Benutzername","Usuario","Nom d’utilisateur","Nazwa użytkownika","Nome utente"],"Password":["Passwort","Contraseña","Mot de passe","Hasło","Password"],"Sign in to use your wallet":["Melde dich an, um dein Wallet zu nutzen","Inicia sesión para usar tu cartera","Connectez-vous pour utiliser votre portefeuille","Zaloguj się, aby korzystać z portfela","Accedi per usare il tuo portafoglio"],"Create an account to deposit, trade and keep your balance.":["Erstelle ein Konto, um einzuzahlen, zu handeln und dein Guthaben zu behalten.","Crea una cuenta para depositar, operar y conservar tu saldo.","Créez un compte pour déposer, trader et conserver votre solde.","Utwórz konto, aby wpłacać, handlować i zachować saldo.","Crea un account per depositare, scambiare e conservare il saldo."],"Wrong username or password":["Falscher Benutzername oder falsches Passwort","Usuario o contraseña incorrectos","Nom d’utilisateur ou mot de passe incorrect","Nieprawidłowa nazwa użytkownika lub hasło","Nome utente o password errati"],"Username taken":["Benutzername vergeben","Nombre de usuario en uso","Nom d’utilisateur déjà pris","Nazwa jest zajęta","Nome utente già in uso"],"Username: 3–20 letters, digits or _":["Benutzername: 3–20 Buchstaben, Ziffern oder _","Usuario: 3–20 letras, dígitos o _","Nom : 3–20 lettres, chiffres ou _","Nazwa: 3–20 liter, cyfr lub _","Nome utente: 3–20 lettere, cifre o _"],"Password: at least 8 characters":["Passwort: mindestens 8 Zeichen","Contraseña: mínimo 8 caracteres","Mot de passe : 8 caractères minimum","Hasło: co najmniej 8 znaków","Password: almeno 8 caratteri"],"Nickname":["Spitzname","Apodo","Pseudo","Pseudonim","Nickname"],"Remove photo":["Foto entfernen","Quitar foto","Supprimer la photo","Usuń zdjęcie","Rimuovi foto"],"Charts":["Charts","Gráficos","Graphiques","Wykresy","Grafici"],"Daily data · 17 Nov – 16 Dec 2026":["Tagesdaten · 17. Nov – 16. Dez 2026","Datos diarios · 17 nov – 16 dic 2026","Données quotidiennes · 17 nov – 16 déc 2026","Dane dzienne · 17 lis – 16 gru 2026","Dati giornalieri · 17 nov – 16 dic 2026"],"Last":["Letzter","Último","Dernier","Ostatnia","Ultimo"],"Change":["Änderung","Cambio","Variation","Zmiana","Variazione"],"High":["Hoch","Máximo","Haut","Maks.","Massimo"],"Low":["Tief","Mínimo","Bas","Min.","Minimo"],"Source":["Quelle","Fuente","Source","Źródło","Fonte"],"Home":["Start","Inicio","Accueil","Start","Home"],"History":["Verlauf","Historial","Historique","Historia","Cronologia"],"Wallet":["Wallet","Cartera","Portefeuille","Portfel","Portafoglio"],
+const T={"Out of limit":["Außerhalb des Limits","Fuera del límite","Hors limite","Poza limitem","Fuori limite"],"Sign in":["Anmelden","Iniciar sesión","Se connecter","Zaloguj się","Accedi"],"Register":["Registrieren","Registrarse","S’inscrire","Zarejestruj się","Registrati"],"Sign out":["Abmelden","Cerrar sesión","Se déconnecter","Wyloguj się","Esci"],"Username":["Benutzername","Usuario","Nom d’utilisateur","Nazwa użytkownika","Nome utente"],"Password":["Passwort","Contraseña","Mot de passe","Hasło","Password"],"Sign in to use your wallet":["Melde dich an, um dein Wallet zu nutzen","Inicia sesión para usar tu cartera","Connectez-vous pour utiliser votre portefeuille","Zaloguj się, aby korzystać z portfela","Accedi per usare il tuo portafoglio"],"Create an account to deposit, trade and keep your balance.":["Erstelle ein Konto, um einzuzahlen, zu handeln und dein Guthaben zu behalten.","Crea una cuenta para depositar, operar y conservar tu saldo.","Créez un compte pour déposer, trader et conserver votre solde.","Utwórz konto, aby wpłacać, handlować i zachować saldo.","Crea un account per depositare, scambiare e conservare il saldo."],"Wrong username or password":["Falscher Benutzername oder falsches Passwort","Usuario o contraseña incorrectos","Nom d’utilisateur ou mot de passe incorrect","Nieprawidłowa nazwa użytkownika lub hasło","Nome utente o password errati"],"Username taken":["Benutzername vergeben","Nombre de usuario en uso","Nom d’utilisateur déjà pris","Nazwa jest zajęta","Nome utente già in uso"],"Username: 3–20 letters, digits or _":["Benutzername: 3–20 Buchstaben, Ziffern oder _","Usuario: 3–20 letras, dígitos o _","Nom : 3–20 lettres, chiffres ou _","Nazwa: 3–20 liter, cyfr lub _","Nome utente: 3–20 lettere, cifre o _"],"Password: at least 8 characters":["Passwort: mindestens 8 Zeichen","Contraseña: mínimo 8 caracteres","Mot de passe : 8 caractères minimum","Hasło: co najmniej 8 znaków","Password: almeno 8 caratteri"],"Nickname":["Spitzname","Apodo","Pseudo","Pseudonim","Nickname"],"Remove photo":["Foto entfernen","Quitar foto","Supprimer la photo","Usuń zdjęcie","Rimuovi foto"],"Charts":["Charts","Gráficos","Graphiques","Wykresy","Grafici"],"Daily data · 17 Nov – 16 Dec 2026":["Tagesdaten · 17. Nov – 16. Dez 2026","Datos diarios · 17 nov – 16 dic 2026","Données quotidiennes · 17 nov – 16 déc 2026","Dane dzienne · 17 lis – 16 gru 2026","Dati giornalieri · 17 nov – 16 dic 2026"],"Last":["Letzter","Último","Dernier","Ostatnia","Ultimo"],"Change":["Änderung","Cambio","Variation","Zmiana","Variazione"],"High":["Hoch","Máximo","Haut","Maks.","Massimo"],"Low":["Tief","Mínimo","Bas","Min.","Minimo"],"Source":["Quelle","Fuente","Source","Źródło","Fonte"],"Home":["Start","Inicio","Accueil","Start","Home"],"History":["Verlauf","Historial","Historique","Historia","Cronologia"],"Wallet":["Wallet","Cartera","Portefeuille","Portfel","Portafoglio"],
 "Welcome back":["Willkommen zurück","Bienvenido de nuevo","Bon retour","Witaj ponownie","Bentornato"],
 "Balance, market and trades in one place.":["Guthaben, Markt und Trades an einem Ort.","Saldo, mercado y operaciones en un solo lugar.","Solde, marché et transactions au même endroit.","Saldo, rynek i transakcje w jednym miejscu.","Saldo, mercato e operazioni in un unico posto."],
 "Total balance":["Gesamtguthaben","Saldo total","Solde total","Saldo całkowite","Saldo totale"],
@@ -254,7 +261,7 @@ const T={"Sign in":["Anmelden","Iniciar sesión","Se connecter","Zaloguj się","
 "Done":["Erledigt","Hecho","Terminé","Gotowe","Fatto"],"today":["heute","hoy","aujourd’hui","dziś","oggi"],
 "Bank transfer":["Überweisung","Transferencia","Virement","Przelew","Bonifico"],"Card":["Karte","Tarjeta","Carte","Karta","Carta"],
 "© 2026 WXXE. Sample data.":["© 2026 WXXE. Beispieldaten.","© 2026 WXXE. Datos de ejemplo.","© 2026 WXXE. Données d’exemple.","© 2026 WXXE. Dane przykładowe.","© 2026 WXXE. Dati di esempio."]};
-const S={cash:0,hold:{USDT:0,BTC:0,ETH:0},theme:'dark',lang:'en',reg:'UA',name:'Guest',photo:'',user:null,hist:[]};
+const S={cash:0,hold:{USDT:0,BTC:0,ETH:0,BNB:0,SOL:0,TON:0,XRP:0},theme:'dark',lang:'en',reg:'UA',name:'Guest',photo:'',user:null,hist:[]};
 try{Object.assign(S,JSON.parse(localStorage.getItem('wxxe_p')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('wxxe_p',JSON.stringify({theme:S.theme,lang:S.lang,reg:S.reg}))}catch(e){}if(S.user)B.save()};
 const offers=[['AlexTrade',1.001,'100–5,000 USD','Bank transfer'],['CryptoMira',1.003,'50–2,500 USD','Card'],['NordPay',1.004,'200–10,000 USD','Bank transfer'],['KyivFX',1.006,'20–1,000 USD','Card'],['Orbit24',1.008,'500–8,000 USD','Bank transfer']];
@@ -263,10 +270,10 @@ const $=s=>document.querySelector(s);
 const t=s=>{const i=L.indexOf(S.lang);return i>0&&T[s]?T[s][i-1]:s};
 const usd=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const fq=(a,d=4)=>a.toLocaleString('en-US',{maximumFractionDigits:d});
-const price=k=>k==='USDT'?'$1.0001':usd(px[k]);
+const price=k=>k==='USDT'?'$1.0001':pf(px[k]);
 const ico=k=>`<div class="coin" style="background:${C[k][0]}">${C[k][1]}</div>`;
 const tv=()=>S.cash+Object.keys(px).reduce((s,k)=>s+S.hold[k]*px[k],0);
-let side='buy',dv=null;
+let side='buy',dv=null,pk='USDT';
 const tn=[];{const w=document.createTreeWalker(document.body,4);let n;while(n=w.nextNode()){const s=n.nodeValue.trim();if(s&&T[s]&&n.parentNode.tagName!=='SCRIPT')tn.push([n,n.nodeValue,s])}}
 /* ===== SETTINGS (edit these when you host the site yourself) =====
    LIVE        – load real candles + prices from the Binance public API
@@ -275,7 +282,7 @@ const tn=[];{const w=document.createTreeWalker(document.body,4);let n;while(n=w.
    API/WSURL   – swap for https://api.binance.com/api/v3 if you prefer the main domain */
 const CONFIG={LIVE:true,WS:true,TRADINGVIEW:false,INTERVAL:'1d',SUPABASE_URL:'https://tggyiwvybineubdffyaw.supabase.co',SUPABASE_KEY:'sb_publishable_Ug0z3Z8a0FS5GBPza3xuTQ_LISg6Jxm',
 API:'https://data-api.binance.vision/api/v3',
-WSURL:'wss://data-stream.binance.vision/stream?streams=btcusdt@miniTicker/ethusdt@miniTicker'};
+WSURL:'wss://data-stream.binance.vision/stream?streams=btcusdt@miniTicker/ethusdt@miniTicker/bnbusdt@miniTicker/solusdt@miniTicker/tonusdt@miniTicker/xrpusdt@miniTicker'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const A=()=>/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(S.photo||'')?`<img src="${S.photo}" alt="">`:AV;
 function photo(f){if(!S.user){drawer(null);authModal('in');return}if(!f||!/^image\//.test(f.type))return;const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(im.width,im.height);c.width=c.height=160;c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,160,160);S.photo=c.toDataURL('image/jpeg',.85);save();render()};im.src=fr.result};fr.readAsDataURL(f)}
@@ -349,9 +356,9 @@ async function go(a){try{await load(a)}catch(e){}canim=true;chart()}
 async function liveInit(){
 if(!CONFIG.LIVE)return;
 await Promise.allSettled(['BTC','ETH','USDT','EUR','USD'].map(load));if(!live.BTC)return;
-try{const r=await fetch(`${CONFIG.API}/ticker/24hr?symbols=${encodeURIComponent('["BTCUSDT","ETHUSDT"]')}`);(await r.json()).forEach(x=>{const a=x.symbol.slice(0,3);px[a]=+x.lastPrice;ch[a]=+x.priceChangePercent})}catch(e){}
+try{const r=await fetch(`${CONFIG.API}/ticker/24hr?symbols=${encodeURIComponent('["BTCUSDT","ETHUSDT","BNBUSDT","SOLUSDT","TONUSDT","XRPUSDT"]')}`);(await r.json()).forEach(x=>{const a=x.symbol.slice(0,3);px[a]=+x.lastPrice;ch[a]=+x.priceChangePercent})}catch(e){}
 canim=true;render();
-if(CONFIG.WS)try{const ws=new WebSocket(CONFIG.WSURL);ws.onmessage=m=>{const d=JSON.parse(m.data).data,a=d.s.slice(0,3),c=+d.c;px[a]=c;ch[a]=(c/+d.o-1)*100;const P=CH[a].p,q=P[P.length-1];if(q&&live[a]&&iv==='1d'){q.c=c;q.h=Math.max(q.h,c);q.l=Math.min(q.l,c)}rr()}}catch(e){}}
+if(CONFIG.WS)try{const ws=new WebSocket(CONFIG.WSURL);ws.onmessage=m=>{const d=JSON.parse(m.data).data,a=d.s.slice(0,3),c=+d.c;px[a]=c;ch[a]=(c/+d.o-1)*100;const P=CH[a]?CH[a].p:[],q=P[P.length-1];if(q&&live[a]&&iv==='1d'){q.c=c;q.h=Math.max(q.h,c);q.l=Math.min(q.l,c)}rr()}}catch(e){}}
 $('#cseg').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;ca=b.dataset.a;canim=true;chart();if(Object.keys(live).length)go(ca)};
 $('#civ').onclick=e=>{const b=e.target.closest('[data-i]');if(!b||b.dataset.i===iv)return;iv=b.dataset.i;go(ca)};
 /* ----- Accounts. Without Supabase keys the "database" is this browser's localStorage (per device).
@@ -363,8 +370,8 @@ async function kdf(p,s,it){if(!window.crypto||!crypto.subtle)throw new Error('Op
 const stOK=(()=>{try{localStorage.setItem('_t','1');localStorage.removeItem('_t');return true}catch(e){return false}})();
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 const ACC=()=>({cash:S.cash,hold:S.hold,hist:S.hist,name:S.name,photo:S.photo,reg:S.reg,theme:S.theme,lang:S.lang});
-const ZERO=()=>({cash:0,hold:{USDT:0,BTC:0,ETH:0},hist:[],name:'Guest',photo:''});
-function enter(u,data){Object.assign(S,ZERO(),data||{},{user:u});if(S.name==='Guest')S.name=u}
+const ZERO=()=>({cash:0,hold:{USDT:0,BTC:0,ETH:0,BNB:0,SOL:0,TON:0,XRP:0},hist:[],name:'Guest',photo:''});
+function enter(u,data){Object.assign(S,ZERO(),data||{},{user:u});S.hold={...ZERO().hold,...S.hold};if(S.name==='Guest')S.name=u}
 const BL={
 users(){try{return JSON.parse(ls.get('wxxe_users')||'{}')}catch(e){return {}}},
 async login(u,p){const k=u.toLowerCase(),r=SEED[k]||this.users()[k];if(!r||await kdf(p,r.s,r.it)!==r.h)throw new Error('Wrong username or password');ls.set('wxxe_sess',k);enter(r.u,JSON.parse(ls.get('wxxe_d_'+k)||'null'))},
@@ -398,9 +405,24 @@ $('#am').onclick=e=>{const b=e.target.closest('[data-m]');if(b&&b.dataset.m!==m)
 document.addEventListener('click',e=>{const a=e.target.closest('#wguest [data-auth]');if(a)authModal(a.dataset.auth)});
 B.init();
 setTimeout(liveInit,0);
-function spark(k,up){const v=k==='USDT'?[1,1]:D[k].slice(-14).map(r=>r[3]),mn=Math.min(...v),mx=Math.max(...v),rg=(mx-mn)||1,p=v.map((x,i)=>(i*84/(v.length-1)).toFixed(1)+','+(28-(x-mn)/rg*24-(mx===mn?12:0)).toFixed(1));
+const ASSETS=['USDT','BTC','ETH','BNB','SOL','TON','XRP'],NAME={USDT:'Tether',BTC:'Bitcoin',ETH:'Ethereum',BNB:'BNB',SOL:'Solana',TON:'Toncoin',XRP:'XRP'};
+const NA=['Alex','Mira','Nord','Orbit','Luna','Zen','Atlas','Kai','Nova','Vega','Pixel','Rocket','Delta','Echo','Fox','Gold','Iron','Jet','Lynx','Moon','Kyiv','Berlin','Oslo','Riga','Lviv','Sky','Blue','Red','Titan','Neo'],NB=['Trade','Pay','FX','Crypto','Exchange','Desk','Swap','Hub','Bank','Cash','Coin','Market','Pro','Express'],PM=['Bank transfer','Card','Revolut','Wise','PayPal','Bank transfer','Card'];
+const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
+const pf=v=>v>=100?usd(v):'$'+v.toFixed(v>=1?3:4);
+function walk(k){let s=k.charCodeAt(0)*31+k.length,y=100,a=[];for(let i=0;i<14;i++){s=(s*9301+49297)%233280;y+=((s/233280)-.5)*6+(ch[k]>=0?.4:-.4);a.push(y)}return a}
+/* daily volatility taken from the chart data (stdev of daily returns); default for coins without chart data */
+function vol(k){const v=(D[k]||[]).map(r=>r[3]);if(v.length<5)return k==='USDT'?.003:.035;const r=[];for(let i=1;i<v.length;i++)r.push(v[i]/v[i-1]-1);const m=r.reduce((a,b)=>a+b,0)/r.length;return Math.sqrt(r.reduce((a,b)=>a+(b-m)**2,0)/r.length)}
+const OFF={};
+function offs(k,side){const key=k+side;if(OFF[key])return OFF[key];
+const base=Math.min(.02,Math.max(k==='USDT'?.002:.004,vol(k)*.2)),names=new Set();
+while(names.size<7)names.add(pick(NA)+pick(NB)+(Math.random()<.35?Math.floor(rnd(2,99)):''));
+const L=[...names].map(n=>({n,f:1+(side==='buy'?1:-1)*rnd(-.2,1)*base,mn:pick([10,20,50,100,200]),mx:pick([500,1000,2500,5000,10000,25000]),m:pick(PM),o:Math.floor(rnd(40,4000)),c:rnd(93,100)}));
+L.sort((a,b)=>side==='buy'?a.f-b.f:b.f-a.f);return OFF[key]=L}
+$('#pa').innerHTML=ASSETS.map(k=>`<button data-k="${k}" aria-pressed="${k===pk}">${k}</button>`).join('');
+$('#pa').onclick=e=>{const b=e.target.closest('[data-k]');if(b){pk=b.dataset.k;render()}};
+function spark(k,up){const v=k==='USDT'?[1,1]:D[k]?D[k].slice(-14).map(r=>r[3]):walk(k),mn=Math.min(...v),mx=Math.max(...v),rg=(mx-mn)||1,p=v.map((x,i)=>(i*84/(v.length-1)).toFixed(1)+','+(28-(x-mn)/rg*24-(mx===mn?12:0)).toFixed(1));
 return `<svg class="sp" viewBox="0 0 84 32" aria-hidden="true"><polyline points="${p.join(' ')}" fill="none" stroke="${up?'#35d6a0':'#ff5d73'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
-function rates(){$('#rates').innerHTML=Object.keys(px).map(k=>{const u=ch[k]>=0;return `<div class="row">${ico(k)}<div class="grow"><b>${k}</b><div class="lab">${k==='USDT'?'Tether':k==='BTC'?'Bitcoin':'Ethereum'}</div></div>${spark(k,u)}<div class="r"><b>${price(k)}</b><div class="chg ${u?'up':'down'}">${u?'+':''}${ch[k].toFixed(2)}%</div></div></div>`}).join('');}
+function rates(){$('#rates').innerHTML=['BTC','ETH','USDT','TON','SOL'].map(k=>{const u=ch[k]>=0;return `<div class="row">${ico(k)}<div class="grow"><b>${k}</b><div class="lab">${NAME[k]}</div></div>${spark(k,u)}<div class="r"><b>${price(k)}</b><div class="chg ${u?'up':'down'}">${u?'+':''}${ch[k].toFixed(2)}%</div></div></div>`}).join('');}
 const flag=()=>(REG.find(r=>r[0]===S.reg)||REG[0])[2];
 function render(){
 document.documentElement.dataset.theme=S.theme;document.documentElement.lang=S.lang;
@@ -410,10 +432,11 @@ num('#tot',tv(),v=>usd(v)+'<small>USD</small>');num('#tot2',tv(),v=>usd(v)+'<sma
 {const d=Object.keys(px).reduce((s,k)=>s+S.hold[k]*px[k]*ch[k]/(100+ch[k]),0)/(tv()||1)*100,e=$('#dchg');e.textContent=(d>=0?'+':'')+d.toFixed(2)+'% '+t('today');e.className='chg '+(d>=0?'up':'down')}
 const cr=`<div class="row"><div class="coin" style="background:#35d6a0">$</div><div class="grow"><b>USD</b><div class="lab">${t('Cash balance')}</div></div><div class="r"><b>${usd(S.cash)}</b></div></div>`;
 const wr=k=>`<div class="row">${ico(k)}<div class="grow"><b>${k}</b><div class="lab">${price(k)}</div></div><div class="r"><b>${fq(S.hold[k])}</b><div class="lab">${usd(S.hold[k]*px[k])}</div></div></div>`;
-$('#wprev').innerHTML=$('#wfull').innerHTML=cr+Object.keys(px).map(wr).join('');
+const ks=Object.keys(px),top=[...ks].sort((a,b)=>S.hold[b]*px[b]-S.hold[a]*px[a]).slice(0,3);$('#wprev').innerHTML=cr+top.map(wr).join('');$('#wfull').innerHTML=cr+ks.map(wr).join('');
 const hr=x=>`<tr><td><span class="pill ${x[0].toLowerCase()}">${t(x[0])}</span></td><td><b>${x[1]}</b></td><td>${fq(x[2],6)}</td><td class="lab">${x[3]}</td><td>${usd(x[4])}</td></tr>`;
 $('#hprev').innerHTML=S.hist.slice(0,4).map(hr).join('');$('#hfull').innerHTML=S.hist.map(hr).join('');
-$('#offers').innerHTML=offers.map(([n,p,l,m],i)=>`<tr><td><b>${n}</b></td><td>$${(side==='buy'?p:2-p).toFixed(3)}</td><td class="lab">${l}</td><td>${t(m)}</td><td><button class="btn" data-o="${i}" style="padding:7px 18px">${t(side==='buy'?'Buy':'Sell')} USDT</button></td></tr>`).join('');
+document.querySelectorAll('#pa button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===pk));
+$('#offers').innerHTML=offs(pk,side).map((o,i)=>{const hu=[...o.n].reduce((a,c)=>a+c.charCodeAt(0),0)*37%360;return `<tr><td><div style="display:flex;align-items:center;gap:10px"><span class="coin" style="width:30px;height:30px;font-size:12px;background:hsl(${hu} 60% 62%)">${o.n[0]}</span><div><b>${o.n}</b><div class="lab" style="font-size:12px">${o.o.toLocaleString('en-US')} · ${o.c.toFixed(1)}%</div></div></div></td><td><b>${pf(px[pk]*o.f)}</b></td><td class="lab">$${fq(o.mn,0)}–${fq(o.mx,0)}</td><td>${t(o.m)}</td><td><button class="btn" data-o="${i}" style="padding:7px 18px">${t(side==='buy'?'Buy':'Sell')} ${pk}</button></td></tr>`}).join('');
 $('#wguest').hidden=!!S.user;$('#wcard').hidden=!S.user;rates();chart();moveInd();if(dv)drawer(dv)}
 function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),m.length>24?5000:1800)}
 const cm=()=>$('#md').classList.remove('on');
@@ -425,13 +448,13 @@ const val=()=>+$('#mv').value;
 function cashModal(dep){if(!S.user)return authModal('in');modal(t(dep?'Deposit':'Withdraw'),(dep?`<label class="lab">${t('Cardholder name')}</label><input class="in" autocomplete="off" placeholder="John Smith"><label class="lab">${t('Card number')}</label><input class="in" id="cn" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000">`:'')+amtF(),()=>{
 const u=val();if(!(u>0))return t('Enter an amount');if(!dep&&u>S.cash)return t('Not enough funds');S.cash+=dep?u:-u;return true});
 const c=$('#cn');if(c)c.oninput=()=>c.value=c.value.replace(/\D/g,'').slice(0,16).replace(/(.{4})/g,'$1 ').trim()}
-function tradeModal(i){if(!S.user)return authModal('in');const o=offers[i],buy=side==='buy',m=buy?o[1]:2-o[1];
-modal(`${t(buy?'Buy':'Sell')} · ${o[0]}`,`<label class="lab">${t('Asset')}</label><select class="in" id="ma">${Object.keys(px).map(a=>`<option>${a}</option>`).join('')}</select>${amtF()}<div class="lab" id="mp" style="margin-top:10px"></div>`,()=>{
-const u=val(),k=$('#ma').value,q=u/(px[k]*m);if(!(u>0))return t('Enter an amount');
+function tradeModal(i){if(!S.user)return authModal('in');const o=offs(pk,side)[i],k=pk,buy=side==='buy',pp=px[k]*o.f;
+modal(`${t(buy?'Buy':'Sell')} ${k} · ${o.n}`,`<div class="lab">${t('Price')}: <b>${pf(pp)}</b> · ${t('Limit')}: $${fq(o.mn,0)}–${fq(o.mx,0)}</div>${amtF()}<div class="lab" id="mp" style="margin-top:10px"></div>`,()=>{
+const u=val(),q=u/pp;if(!(u>0))return t('Enter an amount');if(u<o.mn||u>o.mx)return t('Out of limit');
 if(buy){if(u>S.cash+1e-9)return t('Not enough funds');S.cash-=u;S.hold[k]+=q}else{if(q>S.hold[k]+1e-12)return t('Not enough funds');S.hold[k]-=q;S.cash+=u}
 S.hist.unshift([buy?'Buy':'Sell',k,q,new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),u]);return true});
-const up=()=>{const u=val()||0,k=$('#ma').value,q=u/(px[k]*m);$('#mp').textContent=t('You get')+': '+(buy?fq(q,6)+' '+k:usd(u))};
-$('#mv').oninput=$('#ma').onchange=up;up()}
+const up=()=>{const u=val()||0,q=u/pp;$('#mp').textContent=t('You get')+': '+(buy?fq(q,6)+' '+k:usd(u))};
+$('#mv').oninput=up;up()}
 function drawer(v){dv=v;$('#dr').classList.toggle('on',!!v);$('#ov').classList.toggle('on',!!v);if(!v)return;
 const back=v==='menu'?'':`<button class="mi" data-d="menu">‹ ${t('Back')}</button>`;
 const head=`<div class="dh">${v==='profile'&&S.user?`<label class="av big edit" for="ph" title="Photo">${A()}<i>✎</i></label><input id="ph" type="file" accept="image/*" hidden>`:`<div class="av big">${A()}</div>`}<div class="un">${esc(S.name)} ${flag()}</div></div>`;let b='';
