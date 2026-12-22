@@ -286,7 +286,7 @@ const tn=[];{const w=document.createTreeWalker(document.body,4);let n;while(n=w.
    WS          – stream live price ticks over WebSocket (BTC, ETH)
    TRADINGVIEW – replace the built-in chart with the TradingView widget
    API/WSURL   – swap for https://api.binance.com/api/v3 if you prefer the main domain */
-const CONFIG={LIVE:true,WS:true,TRADINGVIEW:false,INTERVAL:'1d',VAPID_PUBLIC_KEY:'',LOCAL_OFFERS:true,OFFER_EVERY:[60,240],SUPABASE_URL:'https://tggyiwvybineubdffyaw.supabase.co',SUPABASE_KEY:'sb_publishable_Ug0z3Z8a0FS5GBPza3xuTQ_LISg6Jxm',
+const CONFIG={LIVE:true,WS:true,TRADINGVIEW:false,INTERVAL:'1d',VAPID_PUBLIC_KEY:'BP-UzAbn8YMx0DmFzZ9hgqE6lbt5EEVI-19423eCh5w6nwA46A2QFRLdSps1lVEs91axeqprNHjNztkxC6LO9uM',LOCAL_OFFERS:false,OFFER_EVERY:[60,240],SUPABASE_URL:'https://tggyiwvybineubdffyaw.supabase.co',SUPABASE_KEY:'sb_publishable_Ug0z3Z8a0FS5GBPza3xuTQ_LISg6Jxm',
 API:'https://data-api.binance.vision/api/v3',
 WSURL:'wss://data-stream.binance.vision/stream?streams=btcusdt@miniTicker/ethusdt@miniTicker/bnbusdt@miniTicker/solusdt@miniTicker/tonusdt@miniTicker/xrpusdt@miniTicker'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
