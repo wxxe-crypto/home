@@ -226,7 +226,7 @@ label.lab{display:block;margin:14px 0 6px}
 <div class="md" id="md"><div class="mc" id="mc"></div></div><div class="toast" id="toast" role="status"></div>
 <script>
 const C={USDT:['#35d6a0','₮'],BTC:['#f5b53d','₿'],ETH:['#8fa2ff','Ξ'],BNB:['#f3ba2f','B'],SOL:['#9b7bff','S'],TON:['#3aa0ff','T'],XRP:['#9aa3b5','X']};
-const px={USDT:1,BTC:44009,ETH:1314.82,BNB:405,SOL:55,TON:1.2,XRP:.69},ch={USDT:0,BTC:-0.73,ETH:-4.69,BNB:-1.1,SOL:-2.3,TON:-1.6,XRP:-.9};
+const px={USDT:1,BTC:44009,ETH:1314.82,BNB:435.8,SOL:57.8,TON:0.7,XRP:.69},ch={USDT:0,BTC:-0.73,ETH:-4.69,BNB:-1.1,SOL:-2.3,TON:-1.6,XRP:-.9};
 const L=['en','de','es','fr','pl','it'],LN=['English','Deutsch','Español','Français','Polski','Italiano'];
 const REG=[['UA','Ukraine','🇺🇦'],['US','United States','🇺🇸'],['GB','United Kingdom','🇬🇧'],['DE','Germany','🇩🇪'],['ES','Spain','🇪🇸'],['FR','France','🇫🇷'],['PL','Poland','🇵🇱'],['IT','Italy','🇮🇹']];
 const T={"Out of limit":["Außerhalb des Limits","Fuera del límite","Hors limite","Poza limitem","Fuori limite"],"Sign in":["Anmelden","Iniciar sesión","Se connecter","Zaloguj się","Accedi"],"Register":["Registrieren","Registrarse","S’inscrire","Zarejestruj się","Registrati"],"Sign out":["Abmelden","Cerrar sesión","Se déconnecter","Wyloguj się","Esci"],"Username":["Benutzername","Usuario","Nom d’utilisateur","Nazwa użytkownika","Nome utente"],"Password":["Passwort","Contraseña","Mot de passe","Hasło","Password"],"Sign in to use your wallet":["Melde dich an, um dein Wallet zu nutzen","Inicia sesión para usar tu cartera","Connectez-vous pour utiliser votre portefeuille","Zaloguj się, aby korzystać z portfela","Accedi per usare il tuo portafoglio"],"Create an account to deposit, trade and keep your balance.":["Erstelle ein Konto, um einzuzahlen, zu handeln und dein Guthaben zu behalten.","Crea una cuenta para depositar, operar y conservar tu saldo.","Créez un compte pour déposer, trader et conserver votre solde.","Utwórz konto, aby wpłacać, handlować i zachować saldo.","Crea un account per depositare, scambiare e conservare il saldo."],"Wrong username or password":["Falscher Benutzername oder falsches Passwort","Usuario o contraseña incorrectos","Nom d’utilisateur ou mot de passe incorrect","Nieprawidłowa nazwa użytkownika lub hasło","Nome utente o password errati"],"Username taken":["Benutzername vergeben","Nombre de usuario en uso","Nom d’utilisateur déjà pris","Nazwa jest zajęta","Nome utente già in uso"],"Username: 3–20 letters, digits or _":["Benutzername: 3–20 Buchstaben, Ziffern oder _","Usuario: 3–20 letras, dígitos o _","Nom : 3–20 lettres, chiffres ou _","Nazwa: 3–20 liter, cyfr lub _","Nome utente: 3–20 lettere, cifre o _"],"Password: at least 8 characters":["Passwort: mindestens 8 Zeichen","Contraseña: mínimo 8 caracteres","Mot de passe : 8 caractères minimum","Hasło: co najmniej 8 znaków","Password: almeno 8 caratteri"],"Nickname":["Spitzname","Apodo","Pseudo","Pseudonim","Nickname"],"Remove photo":["Foto entfernen","Quitar foto","Supprimer la photo","Usuń zdjęcie","Rimuovi foto"],"Charts":["Charts","Gráficos","Graphiques","Wykresy","Grafici"],"Daily data · 17 Nov – 16 Dec 2026":["Tagesdaten · 17. Nov – 16. Dez 2026","Datos diarios · 17 nov – 16 dic 2026","Données quotidiennes · 17 nov – 16 déc 2026","Dane dzienne · 17 lis – 16 gru 2026","Dati giornalieri · 17 nov – 16 dic 2026"],"Last":["Letzter","Último","Dernier","Ostatnia","Ultimo"],"Change":["Änderung","Cambio","Variation","Zmiana","Variazione"],"High":["Hoch","Máximo","Haut","Maks.","Massimo"],"Low":["Tief","Mínimo","Bas","Min.","Minimo"],"Source":["Quelle","Fuente","Source","Źródło","Fonte"],"Home":["Start","Inicio","Accueil","Start","Home"],"History":["Verlauf","Historial","Historique","Historia","Cronologia"],"Wallet":["Wallet","Cartera","Portefeuille","Portfel","Portafoglio"],
@@ -275,11 +275,6 @@ const ico=k=>`<div class="coin" style="background:${C[k][0]}">${C[k][1]}</div>`;
 const tv=()=>S.cash+Object.keys(px).reduce((s,k)=>s+S.hold[k]*px[k],0);
 let side='buy',dv=null,pk='USDT';
 const tn=[];{const w=document.createTreeWalker(document.body,4);let n;while(n=w.nextNode()){const s=n.nodeValue.trim();if(s&&T[s]&&n.parentNode.tagName!=='SCRIPT')tn.push([n,n.nodeValue,s])}}
-/* ===== SETTINGS (edit these when you host the site yourself) =====
-   LIVE        – load real candles + prices from the Binance public API
-   WS          – stream live price ticks over WebSocket (BTC, ETH)
-   TRADINGVIEW – replace the built-in chart with the TradingView widget
-   API/WSURL   – swap for https://api.binance.com/api/v3 if you prefer the main domain */
 const CONFIG={LIVE:true,WS:true,TRADINGVIEW:false,INTERVAL:'1d',SUPABASE_URL:'https://tggyiwvybineubdffyaw.supabase.co',SUPABASE_KEY:'sb_publishable_Ug0z3Z8a0FS5GBPza3xuTQ_LISg6Jxm',
 API:'https://data-api.binance.vision/api/v3',
 WSURL:'wss://data-stream.binance.vision/stream?streams=btcusdt@miniTicker/ethusdt@miniTicker/bnbusdt@miniTicker/solusdt@miniTicker/tonusdt@miniTicker/xrpusdt@miniTicker'};
@@ -361,8 +356,6 @@ canim=true;render();
 if(CONFIG.WS)try{const ws=new WebSocket(CONFIG.WSURL);ws.onmessage=m=>{const d=JSON.parse(m.data).data,a=d.s.slice(0,3),c=+d.c;px[a]=c;ch[a]=(c/+d.o-1)*100;const P=CH[a]?CH[a].p:[],q=P[P.length-1];if(q&&live[a]&&iv==='1d'){q.c=c;q.h=Math.max(q.h,c);q.l=Math.min(q.l,c)}rr()}}catch(e){}}
 $('#cseg').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;ca=b.dataset.a;canim=true;chart();if(Object.keys(live).length)go(ca)};
 $('#civ').onclick=e=>{const b=e.target.closest('[data-i]');if(!b||b.dataset.i===iv)return;iv=b.dataset.i;go(ca)};
-/* ----- Accounts. Without Supabase keys the "database" is this browser's localStorage (per device).
-   With CONFIG.SUPABASE_URL + SUPABASE_KEY set, accounts and balances live in your Supabase project (all devices). ----- */
 const SEED={"strktcqd": {"u": "StrktCQD", "s": "173070c3fdc7c144df87c439b91fe5bf", "h": "20e715c81d3068a6ef3b55189042458f9e98427d7c04d0f3a63e9b31e6e01cc9", "it": 150000}};
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 const unhex=s=>Uint8Array.from(s.match(/../g),x=>parseInt(x,16));
@@ -410,7 +403,6 @@ const NA=['Alex','Mira','Nord','Orbit','Luna','Zen','Atlas','Kai','Nova','Vega',
 const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
 const pf=v=>v>=100?usd(v):'$'+v.toFixed(v>=1?3:4);
 function walk(k){let s=k.charCodeAt(0)*31+k.length,y=100,a=[];for(let i=0;i<14;i++){s=(s*9301+49297)%233280;y+=((s/233280)-.5)*6+(ch[k]>=0?.4:-.4);a.push(y)}return a}
-/* daily volatility taken from the chart data (stdev of daily returns); default for coins without chart data */
 function vol(k){const v=(D[k]||[]).map(r=>r[3]);if(v.length<5)return k==='USDT'?.003:.035;const r=[];for(let i=1;i<v.length;i++)r.push(v[i]/v[i-1]-1);const m=r.reduce((a,b)=>a+b,0)/r.length;return Math.sqrt(r.reduce((a,b)=>a+(b-m)**2,0)/r.length)}
 const OFF={};
 function offs(k,side){const key=k+side;if(OFF[key])return OFF[key];
