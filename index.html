@@ -6,6 +6,12 @@
 <meta name="claude:search" content="WXXE is a crypto exchange interface with five tabs: Home, P2P, Charts, History and Wallet. It shows a wallet preview, live-style USDT, BTC and ETH rates, a recent trades preview and a P2P offer board. Dark midnight design with amber accents, similar in spirit to Binance or Bybit.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080b14">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="WXXE">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="color-scheme" content="dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -226,10 +232,10 @@ label.lab{display:block;margin:14px 0 6px}
 <div class="md" id="md"><div class="mc" id="mc"></div></div><div class="toast" id="toast" role="status"></div>
 <script>
 const C={USDT:['#35d6a0','₮'],BTC:['#f5b53d','₿'],ETH:['#8fa2ff','Ξ'],BNB:['#f3ba2f','B'],SOL:['#9b7bff','S'],TON:['#3aa0ff','T'],XRP:['#9aa3b5','X']};
-const px={USDT:1,BTC:44009,ETH:1314.82,BNB:435.8,SOL:57.8,TON:0.7,XRP:.69},ch={USDT:0,BTC:-0.73,ETH:-4.69,BNB:-1.1,SOL:-2.3,TON:-1.6,XRP:-.9};
+const px={USDT:1,BTC:44009,ETH:1314.82,BNB:405,SOL:55,TON:1.2,XRP:.69},ch={USDT:0,BTC:-0.73,ETH:-4.69,BNB:-1.1,SOL:-2.3,TON:-1.6,XRP:-.9};
 const L=['en','de','es','fr','pl','it'],LN=['English','Deutsch','Español','Français','Polski','Italiano'];
 const REG=[['UA','Ukraine','🇺🇦'],['US','United States','🇺🇸'],['GB','United Kingdom','🇬🇧'],['DE','Germany','🇩🇪'],['ES','Spain','🇪🇸'],['FR','France','🇫🇷'],['PL','Poland','🇵🇱'],['IT','Italy','🇮🇹']];
-const T={"Out of limit":["Außerhalb des Limits","Fuera del límite","Hors limite","Poza limitem","Fuori limite"],"Sign in":["Anmelden","Iniciar sesión","Se connecter","Zaloguj się","Accedi"],"Register":["Registrieren","Registrarse","S’inscrire","Zarejestruj się","Registrati"],"Sign out":["Abmelden","Cerrar sesión","Se déconnecter","Wyloguj się","Esci"],"Username":["Benutzername","Usuario","Nom d’utilisateur","Nazwa użytkownika","Nome utente"],"Password":["Passwort","Contraseña","Mot de passe","Hasło","Password"],"Sign in to use your wallet":["Melde dich an, um dein Wallet zu nutzen","Inicia sesión para usar tu cartera","Connectez-vous pour utiliser votre portefeuille","Zaloguj się, aby korzystać z portfela","Accedi per usare il tuo portafoglio"],"Create an account to deposit, trade and keep your balance.":["Erstelle ein Konto, um einzuzahlen, zu handeln und dein Guthaben zu behalten.","Crea una cuenta para depositar, operar y conservar tu saldo.","Créez un compte pour déposer, trader et conserver votre solde.","Utwórz konto, aby wpłacać, handlować i zachować saldo.","Crea un account per depositare, scambiare e conservare il saldo."],"Wrong username or password":["Falscher Benutzername oder falsches Passwort","Usuario o contraseña incorrectos","Nom d’utilisateur ou mot de passe incorrect","Nieprawidłowa nazwa użytkownika lub hasło","Nome utente o password errati"],"Username taken":["Benutzername vergeben","Nombre de usuario en uso","Nom d’utilisateur déjà pris","Nazwa jest zajęta","Nome utente già in uso"],"Username: 3–20 letters, digits or _":["Benutzername: 3–20 Buchstaben, Ziffern oder _","Usuario: 3–20 letras, dígitos o _","Nom : 3–20 lettres, chiffres ou _","Nazwa: 3–20 liter, cyfr lub _","Nome utente: 3–20 lettere, cifre o _"],"Password: at least 8 characters":["Passwort: mindestens 8 Zeichen","Contraseña: mínimo 8 caracteres","Mot de passe : 8 caractères minimum","Hasło: co najmniej 8 znaków","Password: almeno 8 caratteri"],"Nickname":["Spitzname","Apodo","Pseudo","Pseudonim","Nickname"],"Remove photo":["Foto entfernen","Quitar foto","Supprimer la photo","Usuń zdjęcie","Rimuovi foto"],"Charts":["Charts","Gráficos","Graphiques","Wykresy","Grafici"],"Daily data · 17 Nov – 16 Dec 2026":["Tagesdaten · 17. Nov – 16. Dez 2026","Datos diarios · 17 nov – 16 dic 2026","Données quotidiennes · 17 nov – 16 déc 2026","Dane dzienne · 17 lis – 16 gru 2026","Dati giornalieri · 17 nov – 16 dic 2026"],"Last":["Letzter","Último","Dernier","Ostatnia","Ultimo"],"Change":["Änderung","Cambio","Variation","Zmiana","Variazione"],"High":["Hoch","Máximo","Haut","Maks.","Massimo"],"Low":["Tief","Mínimo","Bas","Min.","Minimo"],"Source":["Quelle","Fuente","Source","Źródło","Fonte"],"Home":["Start","Inicio","Accueil","Start","Home"],"History":["Verlauf","Historial","Historique","Historia","Cronologia"],"Wallet":["Wallet","Cartera","Portefeuille","Portfel","Portafoglio"],
+const T={"Notifications":["Benachrichtigungen","Notificaciones","Notifications","Powiadomienia","Notifiche"],"Enable notifications":["Benachrichtigungen aktivieren","Activar notificaciones","Activer les notifications","Włącz powiadomienia","Attiva le notifiche"],"Turn off":["Ausschalten","Desactivar","Désactiver","Wyłącz","Disattiva"],"Send test offer":["Test-Angebot senden","Enviar oferta de prueba","Envoyer une offre test","Wyślij testową ofertę","Invia offerta di prova"],"Out of limit":["Außerhalb des Limits","Fuera del límite","Hors limite","Poza limitem","Fuori limite"],"Sign in":["Anmelden","Iniciar sesión","Se connecter","Zaloguj się","Accedi"],"Register":["Registrieren","Registrarse","S’inscrire","Zarejestruj się","Registrati"],"Sign out":["Abmelden","Cerrar sesión","Se déconnecter","Wyloguj się","Esci"],"Username":["Benutzername","Usuario","Nom d’utilisateur","Nazwa użytkownika","Nome utente"],"Password":["Passwort","Contraseña","Mot de passe","Hasło","Password"],"Sign in to use your wallet":["Melde dich an, um dein Wallet zu nutzen","Inicia sesión para usar tu cartera","Connectez-vous pour utiliser votre portefeuille","Zaloguj się, aby korzystać z portfela","Accedi per usare il tuo portafoglio"],"Create an account to deposit, trade and keep your balance.":["Erstelle ein Konto, um einzuzahlen, zu handeln und dein Guthaben zu behalten.","Crea una cuenta para depositar, operar y conservar tu saldo.","Créez un compte pour déposer, trader et conserver votre solde.","Utwórz konto, aby wpłacać, handlować i zachować saldo.","Crea un account per depositare, scambiare e conservare il saldo."],"Wrong username or password":["Falscher Benutzername oder falsches Passwort","Usuario o contraseña incorrectos","Nom d’utilisateur ou mot de passe incorrect","Nieprawidłowa nazwa użytkownika lub hasło","Nome utente o password errati"],"Username taken":["Benutzername vergeben","Nombre de usuario en uso","Nom d’utilisateur déjà pris","Nazwa jest zajęta","Nome utente già in uso"],"Username: 3–20 letters, digits or _":["Benutzername: 3–20 Buchstaben, Ziffern oder _","Usuario: 3–20 letras, dígitos o _","Nom : 3–20 lettres, chiffres ou _","Nazwa: 3–20 liter, cyfr lub _","Nome utente: 3–20 lettere, cifre o _"],"Password: at least 8 characters":["Passwort: mindestens 8 Zeichen","Contraseña: mínimo 8 caracteres","Mot de passe : 8 caractères minimum","Hasło: co najmniej 8 znaków","Password: almeno 8 caratteri"],"Nickname":["Spitzname","Apodo","Pseudo","Pseudonim","Nickname"],"Remove photo":["Foto entfernen","Quitar foto","Supprimer la photo","Usuń zdjęcie","Rimuovi foto"],"Charts":["Charts","Gráficos","Graphiques","Wykresy","Grafici"],"Daily data · 17 Nov – 16 Dec 2026":["Tagesdaten · 17. Nov – 16. Dez 2026","Datos diarios · 17 nov – 16 dic 2026","Données quotidiennes · 17 nov – 16 déc 2026","Dane dzienne · 17 lis – 16 gru 2026","Dati giornalieri · 17 nov – 16 dic 2026"],"Last":["Letzter","Último","Dernier","Ostatnia","Ultimo"],"Change":["Änderung","Cambio","Variation","Zmiana","Variazione"],"High":["Hoch","Máximo","Haut","Maks.","Massimo"],"Low":["Tief","Mínimo","Bas","Min.","Minimo"],"Source":["Quelle","Fuente","Source","Źródło","Fonte"],"Home":["Start","Inicio","Accueil","Start","Home"],"History":["Verlauf","Historial","Historique","Historia","Cronologia"],"Wallet":["Wallet","Cartera","Portefeuille","Portfel","Portafoglio"],
 "Welcome back":["Willkommen zurück","Bienvenido de nuevo","Bon retour","Witaj ponownie","Bentornato"],
 "Balance, market and trades in one place.":["Guthaben, Markt und Trades an einem Ort.","Saldo, mercado y operaciones en un solo lugar.","Solde, marché et transactions au même endroit.","Saldo, rynek i transakcje w jednym miejscu.","Saldo, mercato e operazioni in un unico posto."],
 "Total balance":["Gesamtguthaben","Saldo total","Solde total","Saldo całkowite","Saldo totale"],
@@ -275,7 +281,12 @@ const ico=k=>`<div class="coin" style="background:${C[k][0]}">${C[k][1]}</div>`;
 const tv=()=>S.cash+Object.keys(px).reduce((s,k)=>s+S.hold[k]*px[k],0);
 let side='buy',dv=null,pk='USDT';
 const tn=[];{const w=document.createTreeWalker(document.body,4);let n;while(n=w.nextNode()){const s=n.nodeValue.trim();if(s&&T[s]&&n.parentNode.tagName!=='SCRIPT')tn.push([n,n.nodeValue,s])}}
-const CONFIG={LIVE:true,WS:true,TRADINGVIEW:false,INTERVAL:'1d',SUPABASE_URL:'https://tggyiwvybineubdffyaw.supabase.co',SUPABASE_KEY:'sb_publishable_Ug0z3Z8a0FS5GBPza3xuTQ_LISg6Jxm',
+/* ===== SETTINGS (edit these when you host the site yourself) =====
+   LIVE        – load real candles + prices from the Binance public API
+   WS          – stream live price ticks over WebSocket (BTC, ETH)
+   TRADINGVIEW – replace the built-in chart with the TradingView widget
+   API/WSURL   – swap for https://api.binance.com/api/v3 if you prefer the main domain */
+const CONFIG={LIVE:true,WS:true,TRADINGVIEW:false,INTERVAL:'1d',VAPID_PUBLIC_KEY:'',LOCAL_OFFERS:true,OFFER_EVERY:[60,240],SUPABASE_URL:'https://tggyiwvybineubdffyaw.supabase.co',SUPABASE_KEY:'sb_publishable_Ug0z3Z8a0FS5GBPza3xuTQ_LISg6Jxm',
 API:'https://data-api.binance.vision/api/v3',
 WSURL:'wss://data-stream.binance.vision/stream?streams=btcusdt@miniTicker/ethusdt@miniTicker/bnbusdt@miniTicker/solusdt@miniTicker/tonusdt@miniTicker/xrpusdt@miniTicker'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -356,6 +367,8 @@ canim=true;render();
 if(CONFIG.WS)try{const ws=new WebSocket(CONFIG.WSURL);ws.onmessage=m=>{const d=JSON.parse(m.data).data,a=d.s.slice(0,3),c=+d.c;px[a]=c;ch[a]=(c/+d.o-1)*100;const P=CH[a]?CH[a].p:[],q=P[P.length-1];if(q&&live[a]&&iv==='1d'){q.c=c;q.h=Math.max(q.h,c);q.l=Math.min(q.l,c)}rr()}}catch(e){}}
 $('#cseg').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;ca=b.dataset.a;canim=true;chart();if(Object.keys(live).length)go(ca)};
 $('#civ').onclick=e=>{const b=e.target.closest('[data-i]');if(!b||b.dataset.i===iv)return;iv=b.dataset.i;go(ca)};
+/* ----- Accounts. Without Supabase keys the "database" is this browser's localStorage (per device).
+   With CONFIG.SUPABASE_URL + SUPABASE_KEY set, accounts and balances live in your Supabase project (all devices). ----- */
 const SEED={"strktcqd": {"u": "StrktCQD", "s": "173070c3fdc7c144df87c439b91fe5bf", "h": "20e715c81d3068a6ef3b55189042458f9e98427d7c04d0f3a63e9b31e6e01cc9", "it": 150000}};
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 const unhex=s=>Uint8Array.from(s.match(/../g),x=>parseInt(x,16));
@@ -364,7 +377,7 @@ const stOK=(()=>{try{localStorage.setItem('_t','1');localStorage.removeItem('_t'
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 const ACC=()=>({cash:S.cash,hold:S.hold,hist:S.hist,name:S.name,photo:S.photo,reg:S.reg,theme:S.theme,lang:S.lang});
 const ZERO=()=>({cash:0,hold:{USDT:0,BTC:0,ETH:0,BNB:0,SOL:0,TON:0,XRP:0},hist:[],name:'Guest',photo:''});
-function enter(u,data){Object.assign(S,ZERO(),data||{},{user:u});S.hold={...ZERO().hold,...S.hold};if(S.name==='Guest')S.name=u}
+function enter(u,data){Object.assign(S,ZERO(),data||{},{user:u});S.hold={...ZERO().hold,...S.hold};if(S.name==='Guest')S.name=u;ensureSub()}
 const BL={
 users(){try{return JSON.parse(ls.get('wxxe_users')||'{}')}catch(e){return {}}},
 async login(u,p){const k=u.toLowerCase(),r=SEED[k]||this.users()[k];if(!r||await kdf(p,r.s,r.it)!==r.h)throw new Error('Wrong username or password');ls.set('wxxe_sess',k);enter(r.u,JSON.parse(ls.get('wxxe_d_'+k)||'null'))},
@@ -397,12 +410,54 @@ try{await B[m==='in'?'login':'register'](u,p)}catch(e){return t(e.message)}retur
 $('#am').onclick=e=>{const b=e.target.closest('[data-m]');if(b&&b.dataset.m!==m)authModal(b.dataset.m)}}
 document.addEventListener('click',e=>{const a=e.target.closest('#wguest [data-auth]');if(a)authModal(a.dataset.auth)});
 B.init();
+/* ===== Push notifications: buy offers addressed to the recipient =====
+   Rules (client generator and the future server must follow the same ones):
+   - only crypto assets that the account holds in Wallet (hold > 0)
+   - amount never exceeds the amount held in Wallet
+   - text: "<Nickname> offered you to buy <amount> <crypto>."
+   Server push payload (sw.js reads it): {"nick":"AlexTrade","amount":0.01,"asset":"BTC"} */
+var NOTIF={ok:'Notification' in window&&'serviceWorker' in navigator,ios:/iphone|ipad/i.test(navigator.userAgent),sa:!!navigator.standalone||matchMedia('(display-mode: standalone)').matches};
+let swr=null,ot=0;
+async function swReg(){if(!('serviceWorker' in navigator))return null;try{return swr=swr||await navigator.serviceWorker.register('sw.js')}catch(e){return null}}
+const nOn=()=>NOTIF.ok&&Notification.permission==='granted'&&ls.get('wxxe_notif')==='1';
+const b64=k=>{const s=atob((k+'='.repeat((4-k.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(s,c=>c.charCodeAt(0))};
+function nsec(){let hint='';
+if(!NOTIF.ok)hint='Notifications are not supported in this browser.';
+else if(NOTIF.ios&&!NOTIF.sa)hint='On iPhone: open the site from its Home Screen icon (Share → Add to Home Screen) to enable notifications.';
+else if(Notification.permission==='denied')hint='Notifications are blocked. Allow them in the system settings for this app.';
+return `<label class="lab">${t('Notifications')}</label>${hint&&!nOn()?'':`<button class="mi" data-n="toggle">${t(nOn()?'Turn off':'Enable notifications')}</button>`}${nOn()?`<button class="mi" data-n="test">${t('Send test offer')}</button>`:''}${hint?`<div class="lab" style="font-size:13px">${hint}</div>`:''}`}
+async function saveSub(s){ls.set('wxxe_sub',JSON.stringify(s));if(!SB||!BR.s)return;
+try{const r=await fetch(CONFIG.SUPABASE_URL+'/rest/v1/push_subscriptions?on_conflict=endpoint',{method:'POST',headers:{...BR.h(BR.s.t),Prefer:'resolution=merge-duplicates'},body:JSON.stringify({user_id:BR.s.id,endpoint:s.endpoint,sub:s.toJSON()})});
+if(!r.ok){const j=await r.json().catch(()=>({}));toast('Subscription save failed: '+(j.message||r.status))}}catch(e){}}
+async function dropSub(s){if(!SB||!BR.s)return;try{await fetch(CONFIG.SUPABASE_URL+'/rest/v1/push_subscriptions?endpoint=eq.'+encodeURIComponent(s.endpoint),{method:'DELETE',headers:BR.h(BR.s.t)})}catch(e){}}
+async function ensureSub(){if(!window.__nready||!nOn()||!CONFIG.VAPID_PUBLIC_KEY||!S.user)return;try{const r=await swReg(),s=r&&await r.pushManager.getSubscription();if(s)saveSub(s)}catch(e){}}
+async function notif(a){
+if(a==='test'){offerNow();return}
+if(nOn()){ls.set('wxxe_notif','0');stopOffers();try{const r=await swReg(),s=r&&await r.pushManager.getSubscription();if(s){await dropSub(s);await s.unsubscribe()}}catch(e){}drawer('settings');return}
+if(await Notification.requestPermission()!=='granted'){drawer('settings');return}
+ls.set('wxxe_notif','1');const r=await swReg();
+if(r&&CONFIG.VAPID_PUBLIC_KEY&&r.pushManager){try{await saveSub(await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(CONFIG.VAPID_PUBLIC_KEY)}))}catch(e){toast('Push subscribe failed: '+e.message)}}
+startOffers();drawer('settings');toast(t('Done'))}
+/* offer generator: a buyer wants to buy part of what the user holds */
+const NICK=()=>pick(NA)+pick(NB)+(Math.random()<.4?Math.floor(rnd(2,99)):'');
+function makeOffer(){const held=ASSETS.filter(k=>S.hold[k]>0);if(!S.user||!held.length)return null;
+const k=pick(held),h=S.hold[k],d=k==='USDT'?2:k==='BTC'?5:3,f=10**d;let a=Math.floor(h*rnd(.1,1)*f)/f;if(!(a>0))a=Math.floor(h*f)/f;
+return a>0&&a<=h?{nick:NICK(),amount:+a.toFixed(d),asset:k}:null}
+async function offerNow(){const o=makeOffer();if(!o){toast('Add crypto to your Wallet to receive offers');return}
+const r=await swReg();if(r)r.showNotification('WXXE · P2P',{body:`${o.nick} offered you to buy ${o.amount} ${o.asset}.`,icon:'icon-192.png',badge:'icon-192.png',tag:'offer',renotify:true,data:{asset:o.asset}})}
+function startOffers(){stopOffers();if(!CONFIG.LOCAL_OFFERS||!nOn())return;const tick=()=>{ot=setTimeout(()=>{if(nOn())offerNow();tick()},rnd(CONFIG.OFFER_EVERY[0],CONFIG.OFFER_EVERY[1])*1000)};tick()}
+const stopOffers=()=>clearTimeout(ot);
+function openOffer(a,boot){if(!ASSETS.includes(a))return;pk=a;side='sell';document.querySelectorAll('#v-p2p .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===side));location.hash='#p2p';if(!boot)render()}
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.open)openOffer(e.data.open)});
+{const q=new URLSearchParams(location.search).get('o');if(q)openOffer(q,true)}
+window.__nready=1;ensureSub();startOffers();
 setTimeout(liveInit,0);
 const ASSETS=['USDT','BTC','ETH','BNB','SOL','TON','XRP'],NAME={USDT:'Tether',BTC:'Bitcoin',ETH:'Ethereum',BNB:'BNB',SOL:'Solana',TON:'Toncoin',XRP:'XRP'};
 const NA=['Alex','Mira','Nord','Orbit','Luna','Zen','Atlas','Kai','Nova','Vega','Pixel','Rocket','Delta','Echo','Fox','Gold','Iron','Jet','Lynx','Moon','Kyiv','Berlin','Oslo','Riga','Lviv','Sky','Blue','Red','Titan','Neo'],NB=['Trade','Pay','FX','Crypto','Exchange','Desk','Swap','Hub','Bank','Cash','Coin','Market','Pro','Express'],PM=['Bank transfer','Card','Revolut','Wise','PayPal','Bank transfer','Card'];
 const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
 const pf=v=>v>=100?usd(v):'$'+v.toFixed(v>=1?3:4);
 function walk(k){let s=k.charCodeAt(0)*31+k.length,y=100,a=[];for(let i=0;i<14;i++){s=(s*9301+49297)%233280;y+=((s/233280)-.5)*6+(ch[k]>=0?.4:-.4);a.push(y)}return a}
+/* daily volatility taken from the chart data (stdev of daily returns); default for coins without chart data */
 function vol(k){const v=(D[k]||[]).map(r=>r[3]);if(v.length<5)return k==='USDT'?.003:.035;const r=[];for(let i=1;i<v.length;i++)r.push(v[i]/v[i-1]-1);const m=r.reduce((a,b)=>a+b,0)/r.length;return Math.sqrt(r.reduce((a,b)=>a+(b-m)**2,0)/r.length)}
 const OFF={};
 function offs(k,side){const key=k+side;if(OFF[key])return OFF[key];
@@ -453,11 +508,11 @@ const head=`<div class="dh">${v==='profile'&&S.user?`<label class="av big edit" 
 if(v==='menu')b=`${S.user?`<button class="mi" data-out="1">${t('Sign out')}</button>`:`<button class="mi" data-auth="in">${t('Sign in')} / ${t('Register')}</button>`}<button class="mi" data-d="profile">${t('Profile')}</button><button class="mi" data-d="settings">${t('Settings')}</button><a class="mi" href="https://claude.ai" target="_blank" rel="noopener">${t('Credits')}</a>`;
 if(v==='profile')b=`<label class="lab">${t('Nickname')}</label><input class="in" id="nn" maxlength="20" value="${esc(S.name)}" autocomplete="off">${S.photo?`<button class="mi" data-rp="1" style="margin-top:10px">${t('Remove photo')}</button>`:''}<div style="height:14px"></div><button class="mi" data-g="wallet"><span>${t('Wallet')}</span><b>${usd(S.cash)}</b></button><label class="lab">${t('Region')}</label><select class="in" id="rg">${REG.map(r=>`<option value="${r[0]}"${r[0]===S.reg?' selected':''}>${r[2]} ${r[1]}</option>`).join('')}</select>`;
 if(v==='settings')b=`<label class="lab">${t('Theme')}</label><div class="seg"><button data-th="dark" aria-pressed="${S.theme==='dark'}">${t('Dark')}</button><button data-th="light" aria-pressed="${S.theme==='light'}">${t('Light')}</button></div><label class="lab">${t('Language')}</label><select class="in" id="lg">${LN.map((n,i)=>`<option value="${L[i]}"${L[i]===S.lang?' selected':''}>${n}</option>`).join('')}</select>`;
-$('#dr').innerHTML=back+head+b}
+if(v==='settings')b+=nsec();$('#dr').innerHTML=back+head+b}
 $('#avb').onclick=()=>drawer('menu');$('#ov').onclick=()=>drawer(null);$('#chip').onclick=()=>location.hash='#wallet';
 addEventListener('keydown',e=>{if(e.key==='Escape'){drawer(null);cm()}});
-$('#dr').onclick=e=>{const b=e.target.closest('[data-d],[data-g],[data-th],[data-rp],[data-out],[data-auth]');if(!b)return;
-if(b.dataset.d)drawer(b.dataset.d);else if(b.dataset.g){location.hash='#'+b.dataset.g;drawer(null)}else if(b.dataset.out){signOut()}else if(b.dataset.auth){drawer(null);authModal(b.dataset.auth)}else if(b.dataset.rp){S.photo='';save();render()}else{S.theme=b.dataset.th;save();render()}};
+$('#dr').onclick=e=>{const b=e.target.closest('[data-d],[data-g],[data-th],[data-rp],[data-out],[data-auth],[data-n]');if(!b)return;
+if(b.dataset.d)drawer(b.dataset.d);else if(b.dataset.g){location.hash='#'+b.dataset.g;drawer(null)}else if(b.dataset.n){notif(b.dataset.n)}else if(b.dataset.out){signOut()}else if(b.dataset.auth){drawer(null);authModal(b.dataset.auth)}else if(b.dataset.rp){S.photo='';save();render()}else{S.theme=b.dataset.th;save();render()}};
 $('#dr').onchange=e=>{const i=e.target.id;if(i==='rg')S.reg=e.target.value;else if(i==='lg')S.lang=e.target.value;else if(i==='nn'){if(!S.user){drawer(null);authModal('in');return}S.name=e.target.value.trim().slice(0,20)||S.user}else if(i==='ph'){photo(e.target.files[0]);return}save();render()};
 $('#md').onclick=e=>{if(e.target.id==='md')cm()};
 $('#offers').onclick=e=>{const b=e.target.closest('[data-o]');if(b)tradeModal(+b.dataset.o)};
